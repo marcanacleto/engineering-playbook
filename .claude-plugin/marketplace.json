@@ -1,0 +1,16 @@
+{
+  "name": "engineering-playbook",
+  "description": "A complete, agent-agnostic engineering skill pack.",
+  "owner": { "name": "Marcos Carvalho", "url": "https://github.com/marcanacleto" },
+  "plugins": [
+    {
+      "name": "engineering-playbook",
+      "version": "1.0.0",
+      "source": "./",
+      "description": "Clarify, design, plan, build test-first, debug, review, secure, release and operate.",
+      "homepage": "https://github.com/marcanacleto/engineering-playbook",
+      "license": "MIT",
+      "keywords": ["skills", "engineering", "tdd", "debugging", "code-review", "security", "release"]
+    }
+  ]
+}
