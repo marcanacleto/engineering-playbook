@@ -1,0 +1,17 @@
+{
+  "name": "handrail",
+  "displayName": "Handrail",
+  "version": "2.0.0",
+  "description": "Guidance for the engineering changes that are expensive or irreversible to get wrong: live schema changes, dependency intake, releases and rollouts, incident command, design-time risk review, and the evidence that proves work is done.",
+  "author": {
+    "name": "marcanacleto",
+    "url": "https://github.com/marcanacleto"
+  },
+  "homepage": "https://github.com/marcanacleto/engineering-playbook",
+  "repository": "https://github.com/marcanacleto/engineering-playbook",
+  "documentationUrl": "https://github.com/marcanacleto/engineering-playbook#readme",
+  "supportUrl": "https://github.com/marcanacleto/engineering-playbook/issues",
+  "privacyPolicyUrl": "https://github.com/marcanacleto/engineering-playbook/blob/main/PRIVACY.md",
+  "license": "MIT",
+  "keywords": ["database-migrations", "dependencies", "supply-chain", "release", "rollout", "incident-response", "risk-review", "definition-of-done"]
+}
