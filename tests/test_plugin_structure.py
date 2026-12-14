@@ -78,8 +78,11 @@ class ManifestTests(unittest.TestCase):
 
     def test_listing_fields_present(self):
         plugin = json.loads((PLUGIN_DIR / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
-        for field in ("description", "author", "version", "license", "supportUrl", "privacyPolicyUrl"):
+        for field in ("description", "author", "version", "license", "supportUrl", "privacyPolicyUrl", "icon"):
             self.assertIn(field, plugin)
+        icon = (PLUGIN_DIR / plugin["icon"]).resolve()
+        self.assertTrue(icon.is_file() and icon.suffix == ".png", f"icon not found: {plugin['icon']}")
+        self.assertTrue(icon.is_relative_to(PLUGIN_DIR.resolve()), "icon must live inside the plugin folder")
 
     def test_no_root_plugin_manifest(self):
         for path in (ROOT / "plugin.json", ROOT / ".claude-plugin" / "plugin.json"):

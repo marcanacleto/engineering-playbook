@@ -3,7 +3,7 @@ name: access-control-design
 description: Authorization, permissions, RBAC, multi-tenant isolation, RLS, admin-only routes, invites, role or ownership changes, mass assignment, fixing a reported IDOR: design who may do what in a handler, query or job on client-supplied ids or tenant data. Not for scanning existing code, login or MFA, cloud IAM, Kubernetes RBAC, database GRANTs, LLM tool permissions, or webhook, SSRF or upload boundaries.
 license: MIT
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
 ---
 
 # Access control design
@@ -136,8 +136,8 @@ If your agent is Claude Code: suggest the user turn on the security-guidance plu
 
 ## Make it stick
 
-Show these as rule text the user may copy into their review rules (for Claude Code with security-guidance,
-`.claude/claude-security-guidance.md`); write a repo file only if the user asks now.
+Show these as rule text the user may copy into their review rules; write a repo file only if the user asks now.
+Do not edit agent settings, instruction files, memory or hooks to enforce these.
 
 - "A handler that loads an object by a client-supplied id with neither an owner or tenant term in the query nor a
   policy call on the loaded object is Critical."

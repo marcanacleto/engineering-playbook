@@ -45,9 +45,9 @@ On Claude Code versions before 2.1.275, use two steps:
 - **Example: a payment webhook.** Ask "add a Stripe webhook that marks orders as paid". The agent verifies the
   signature over the raw body, dedupes on the event id, re-fetches the order before marking it paid, and names a test
   that fails without each control.
-- **Example: a Dependabot PR.** Ask "should we merge this Renovate PR that bumps our HTTP client?". The agent checks
-  that the package and version are real and healthy, reviews the lockfile diff and install scripts, and states the
-  risk before you merge.
+- **Example: a dependency-update PR.** Ask "should we merge this Renovate PR that bumps our HTTP client?". The agent
+  checks that the package and version are real and healthy, reviews the lockfile diff and install scripts, and states
+  the risk before you merge.
 - **Example: renaming a column in production.** Ask "rename `users.fullname` to `display_name`, the app is live". The
   agent plans expand and contract steps across separate deploys, says which step can be rolled back and how, and asks
   before running anything against a shared database.
@@ -61,7 +61,10 @@ agent offers a native feature for a step, the skill suggests it to you in one li
 
 ## Privacy and support
 
-Handrail is Markdown only: no scripts, hooks, MCP servers, network calls or data collection. See the
+Handrail is Markdown only: no scripts, hooks or MCP servers, and it makes no network calls or data collection of its
+own. Some skills ask your agent to look up public package registries and advisories and to run your project's own
+test, build, audit or migration commands; anything that touches production or a shared database waits for your
+approval. See the
 [privacy policy](https://github.com/marcanacleto/handrail/blob/main/PRIVACY.md). Questions and bugs:
 [GitHub issues](https://github.com/marcanacleto/handrail/issues). Security reports:
 [SECURITY.md](https://github.com/marcanacleto/handrail/blob/main/SECURITY.md).

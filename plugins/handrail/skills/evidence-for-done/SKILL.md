@@ -1,9 +1,9 @@
 ---
 name: evidence-for-done
-description: Regression proof that fails without the fix and passes with it, before/after performance claims, re-checking delegated or subagent work, acceptance-criteria evidence reports; debugging failing, flaky or unexplained bugs. Use before saying a bug is fixed or code is faster. Keeps tests and checks unweakened. Not for production outages, design-time risk review, or docs and formatting-only edits.
+description: Regression proof that fails without the fix and passes with it, before/after performance claims, re-checking delegated or subagent work, acceptance-criteria evidence reports. Use before saying a bug is fixed, a vulnerability is closed or code is faster. Keeps tests and checks unweakened. Not for general debugging, production outages, design-time risk review, or docs and formatting-only edits.
 license: MIT
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
 ---
 
 # Evidence for done

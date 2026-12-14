@@ -3,7 +3,7 @@ name: change-risk-review
 description: "Webhook receivers, server-side fetches of user URLs (SSRF), file uploads, retried payments or other effects, new secrets or security config, code deleting computed paths, personal data sent somewhere new: designs each control while coding, with a test that fails without it. Not for auditing existing code or diffs, authorization, LLM prompt and tool risks, migration mechanics or dependencies."
 license: MIT
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
 ---
 
 # Change risk review
@@ -114,7 +114,8 @@ If your agent is Claude Code: suggest the user run /security-review on the finis
 ## Make it stick
 
 Show these as rule text the user may copy into the team's review guidelines (for example REVIEW.md or a
-CONTRIBUTING section); write a repo file only if the user asks now.
+CONTRIBUTING section); write a repo file only if the user asks now. Do not edit agent settings, instruction files,
+memory or hooks to enforce these.
 
 - "A webhook receiver that verifies against a re-serialized body, reads any payload field before the signature
   check, or skips verification when the secret is unset is Critical."

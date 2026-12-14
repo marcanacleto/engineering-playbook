@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.2 (2026-12-14)
+
+Fixes from a directory-readiness audit.
+
+- The listing icon moved to `plugins/handrail/icon.png` and is declared in `plugin.json` (`"icon": "./icon.png"`);
+  before, the manifest did not point to it. A structure test now checks the field.
+- README and privacy policy say what the plugin does and does not do more precisely: it makes no network calls of its
+  own, but some skills ask your agent to look up public registries and advisories and to run your project's commands.
+- `evidence-for-done` no longer triggers on general debugging; its description now names closed vulnerabilities.
+- Every "Make it stick" section says the agent does not edit settings, instruction files, memory or hooks; the
+  dependency-intake Stop hook is marked as an idea, not something the plugin provides.
+- `access-control-design` names another plugin's rules file only in its one dated line.
+- NOTICE lists upstream ideas more accurately; one README example names the right update bot.
+
 ## 2.0.1 (2026-12-14)
 
 - The GitHub repository was renamed from `engineering-playbook` to `handrail`. Install with

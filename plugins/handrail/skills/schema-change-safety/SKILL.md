@@ -3,7 +3,7 @@ name: schema-change-safety
 description: Schema change or migration on a live database, zero-downtime: ALTER TABLE, add, drop or rename a column, change a column type, add an index or constraint, backfill, ORM or SQL migration file. Plans expand/contract deploys and rollback per stage. Not for an outage in progress, moving data between engines, new schema design, dev-only, greenfield or maintenance-window databases, or writing queries.
 license: MIT
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
 ---
 
 # Schema change safety
@@ -135,7 +135,7 @@ If your agent is Claude Code: suggest the user approve the deploy plan in plan m
 ## Make it stick
 
 Offer the user these rules to put in their own review rules file or a goal condition. Write a file only if the user
-asks for it at that moment.
+asks for it at that moment. Do not edit agent settings, instruction files, memory or hooks to enforce these.
 
 - A migration that drops or renames a column in the same deploy that stops using it is Critical.
 - A backfill inside the DDL migration, or without batching and resume, is Critical.

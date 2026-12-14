@@ -23,7 +23,8 @@ pesquisa de segurança de 2026-12-14 que definiram esse escopo estão em `refere
 ```
 .claude-plugin/marketplace.json        marketplace; source "./plugins/handrail"
 plugins/handrail/                      O PLUGIN: a única pasta que o diretório revisa
-  .claude-plugin/plugin.json, icon.png manifesto e ícone (o ícone fica fixo depois do primeiro envio)
+  .claude-plugin/plugin.json           manifesto (campos da listagem, "icon": "./icon.png")
+  icon.png                             ícone da listagem (fica fixo depois do primeiro envio)
   README.md, LICENSE*, NOTICE.md       README da listagem, licenças e crédito aos projetos de origem
   skills/<nome>/SKILL.md               uma pasta por skill
   skills/<nome>/references/*.md        fatos datados e com fonte, um nível só
@@ -62,6 +63,8 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md  política, canal de vulnerabilidade, nota
   foco em segurança desde 2026-12-14. Ainda não foi
   enviada ao diretório; o nome do plugin não muda mais depois do primeiro release.
 - 2.0.1 (2026-12-14): repositório renomeado para `marcanacleto/handrail` e manifesto antigo da 1.0.0 removido da raiz.
+- 2.0.2 (2026-12-14): correções para o envio (ícone declarado, texto de privacidade, `evidence-for-done` mais
+  restrita).
 - Avisar a Anthropic de mudanças materiais depois da listagem (política 3H do diretório).
 
 ## Antes de cada commit
