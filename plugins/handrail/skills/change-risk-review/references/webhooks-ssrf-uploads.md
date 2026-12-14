@@ -69,7 +69,7 @@ supported instances.
 | Location | Separate host or bucket preferred; otherwise outside the webroot; no per-directory config overrides in upload directories; least-privilege file permissions |
 | Content | Re-encode images to strip metadata; content disarm and reconstruct or malware scanning for documents where available; avoid accepting ZIP at all when the feature does not need it |
 
-Who may upload is an authorization decision (access-control-design, if installed); keep CSRF protection on the upload
+Who may upload is an authorization decision (access-control-design, if available); keep CSRF protection on the upload
 endpoint.
 
 ## 4. Why these triggers

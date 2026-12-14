@@ -14,7 +14,7 @@ https://csrc.nist.gov/pubs/sp/800/61/r3/final
 
 - Ask the user to pause automated update merges and scheduled dependency jobs for the affected ecosystem.
 - Do not regenerate lockfiles, clear caches or delete build artifacts yet: they are the evidence of what was
-  installed and when.
+  fetched and when.
 
 ## 2. Establish exposure
 
@@ -22,18 +22,19 @@ https://csrc.nist.gov/pubs/sp/800/61/r3/final
 |---|---|
 | Which versions are bad, and the publish and removal times | The advisory, the registry page, the maintainer's statement |
 | Did any lockfile on any branch resolve to a bad version | Lockfile history for every branch and tag, including release branches |
-| Did any build install it, and when | CI logs, build caches, artifact metadata, container layer history |
-| Did any developer machine install it | Ask the team; do not query their machines yourself |
+| Did any build fetch it, and when | CI logs, build caches, artifact metadata, container layer history |
+| Did any developer machine fetch it | Ask the team; do not query their machines yourself |
 | Is it in a shipped artifact or running service | Artifact manifests, image digests, SBOMs if present |
 
-Exposure window = first install of a bad version to the moment every environment is rebuilt clean. If the answer for
+Exposure window = first fetch of a bad version to the moment every environment is rebuilt clean. If the answer for
 any row is "unknown", treat that environment as exposed.
 
 ## 3. Map the blast radius
 
-List, for each exposed environment, every secret the install or runtime process could read: environment variables,
-CI secrets in scope for that job, cloud credentials on the runner, registry tokens, SSH keys and git credentials on
-developer machines, signing keys. Install-time code runs with the permissions of whoever ran the install.
+List, for each exposed environment, every secret the setup or runtime process could read: environment variables,
+CI secrets in scope for that job, cloud keys on the runner, registry tokens, SSH keys and git tokens on
+developer machines, signing keys. Lifecycle-script code runs with the permissions of the user or CI job that set up
+the package.
 
 On GitHub Actions, a job can reach repository secrets, organization secrets whose access policy includes the
 repository, and the secrets of any environment the job uses. Secrets other than `GITHUB_TOKEN` are not passed to
@@ -45,14 +46,14 @@ outbound connections to a reported indicator), never records or secret values.
 
 ## 4. Hand over rotation
 
-Give the user the rotation list ordered by reach (publish and deploy credentials first, then cloud, then data
+Give the user the rotation list ordered by reach (publish and deploy secrets first, then cloud, then data
 stores, then personal tokens). You never request, view or type the old or new values. Rotation before rebuild: a
 rebuild with old secrets in scope can leak them again.
 
 ## 5. Rebuild clean
 
 - Pin to the last known-good version (or remove the package) in a lockfile reviewed by a person.
-- Frozen install with lifecycle scripts denied, from a clean cache, on a fresh runner.
+- Frozen-lockfile restore with lifecycle scripts denied, from a clean cache, on a fresh runner.
 - Rebuild and redeploy every artifact built inside the window; compare digests with the pre-incident build where
   possible.
 

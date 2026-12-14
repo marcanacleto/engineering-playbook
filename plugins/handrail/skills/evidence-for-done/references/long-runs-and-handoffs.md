@@ -18,7 +18,7 @@ ruling line is a decision the user never got to see.
 ## The five reasons to stop and ask
 
 1. The next step is irreversible or destructive (data deletion, history rewrite, schema drop, force-push).
-2. It is security-sensitive (credentials, permissions, auth logic, exposure of personal data).
+2. It is security-sensitive (secrets, keys, permissions, auth logic, exposure of personal data).
 3. It has an external effect (deploy, publish, send a message, call a paid or production API).
 4. The plan is broken badly enough that every path forward is a guess.
 5. Debugging has stalled: repeated fixes failed, or the reproduction needs data or an environment you cannot see

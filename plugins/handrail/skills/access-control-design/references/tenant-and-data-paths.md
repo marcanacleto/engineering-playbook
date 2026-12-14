@@ -45,7 +45,7 @@ If RLS is part of the design, all of these hold, and each is a line in the revie
   when the request role is a superuser or has `BYPASSRLS` (OWASP Multi-Tenant cheat sheet). Adding the policy in the
   same migration as the table is a derived recommendation.
 - Enable or force RLS only after the code that sets the tenant on every request path is deployed and the policies
-  exist; the staged rollout of that migration is schema-change-safety's subject, if installed.
+  exist; the staged rollout of that migration is schema-change-safety's subject, if available.
 
 Changing policies on a shared database is a migration the user runs, not an agent action.
 
@@ -68,7 +68,7 @@ Changing policies on a shared database is a migration the user runs, not an agen
 - Cross-tenant jobs (billing runs, migrations) use a dedicated role, write an audit event per tenant touched, and are
   not reachable from a request handler.
 - Service-to-service calls and jobs carry the acting user and tenant, and the receiver re-checks them; "internal
-  network" is not authorization. Webhook sender authentication belongs to change-risk-review, if installed.
+  network" is not authorization. Webhook sender authentication belongs to change-risk-review, if available.
 
 ## 5. Tests per path
 

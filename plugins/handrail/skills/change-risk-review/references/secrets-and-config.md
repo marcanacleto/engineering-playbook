@@ -9,12 +9,12 @@ environment variable or config value that changes security behavior, or touches 
 
 | Question | Choose | Red flag in the diff |
 |---|---|---|
-| Where does it live? | A secrets manager or the platform's secret store, scoped to the one workload and environment that needs it | Literal value in source, config, test fixture, `.env` committed, `ENV`/`ARG` in an image, a client bundle |
+| Where does it live? | A secrets manager or the platform's secret store, scoped to the one workload and environment that needs it | Literal value in source, config, test fixture, an environment file committed, `ENV`/`ARG` in an image, client build output |
 | How does it reach the process? | Injected at deploy or run time; file mount or direct fetch from the store preferred; environment variables only as a fallback, knowing they reach child processes, crash dumps, diagnostic logs and process listings | Secret passed on a command line or baked into a build artifact |
 | What if it is missing? | Fail at startup with a message naming the variable, never its value | Fallback to an example value, a development default, or skipping the check that uses it |
 | Who can read it? | Least privilege per workload and per operation; separate values per environment; restricted or scoped provider keys | One shared admin key across services and environments |
 | Can it leak through logs? | Never log it; mask at the logging sink; also mask connection strings, tokens and URL userinfo | Logging the full config object, request headers or an HTTP client's debug output |
-| How is it rotated? | Automated rotation with an overlap window where the consumer accepts old and new; short-lived dynamic credentials where the backing service supports them | Rotation that needs a code change or a coordinated restart |
+| How is it rotated? | Automated rotation with an overlap window where the consumer accepts old and new; short-lived dynamic secrets where the backing service supports them | Rotation that needs a code change or a coordinated restart |
 | What if it leaks? | Revoke first, then rotate, then remove from code and logs; check access logs for use | Deleting the commit and calling it done (history and clones keep it) |
 | How is it detected? | Detection at the developer level (pre-commit or IDE), with more than one tool; CI scanning as well (derived, see Not verified) | No scanning, or scanning only after merge |
 
@@ -22,7 +22,7 @@ environment variable or config value that changes security behavior, or touches 
 
 Treat these as security changes even when the diff looks like configuration. Each row is a derived rule (see Not
 verified) unless a source is named. Pattern-level misconfigurations (TLS verification off, debug on, permissive CORS,
-missing cookie flags, literal credentials) are left to scanners and review tools, which match them by pattern; this
+missing cookie flags, literal secrets) are left to scanners and review tools, which match them by pattern; this
 table covers defaults they cannot infer from the code.
 
 | Setting | Safe default to write | Red flag |
@@ -31,21 +31,21 @@ table covers defaults they cannot infer from the code.
 | Signature, auth or rate-limit toggles | No switch to disable in production builds | An env var that turns verification off |
 | Example or sample config | Placeholders that cannot work (`<set me>`) | Real-looking keys that the app accepts |
 
-## Generated credentials
+## Generated secrets
 
-Do not generate realistic-looking credentials as examples or defaults; code completion tools have been shown to emit
-memorized credentials (Huang et al., FSE 2024), so a plausible key in generated code is a finding to check, not a
-placeholder to trust.
+Do not generate realistic-looking keys, tokens or passwords as examples or defaults; code completion tools have been
+shown to emit memorized secrets (Huang et al., FSE 2024), so a plausible key in generated code is a finding to check,
+not a placeholder to trust.
 
 ## Sources
 
 - OWASP Secrets Management Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
 - OWASP Logging Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
-- CWE-798 Use of Hard-coded Credentials (CWE 5.0, 2026-10-28): https://cwe.mitre.org/data/definitions/798.html
+- CWE-798, hard-coded secrets (CWE 5.0, 2026-10-28): https://cwe.mitre.org/data/definitions/798.html
 - CWE-532 Insertion of Sensitive Information into Log File (CWE 5.0, 2026-10-28): https://cwe.mitre.org/data/definitions/532.html
 - Stripe, set up events (keys and endpoint secrets not in source or client code; secrets vault, else environment variables): https://docs.stripe.com/events/set-up-events
 - GitHub, validating webhook deliveries (do not hard-code or commit the webhook secret): https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries
-- Huang et al., "Your Code Secret Belongs to Me: Neural Code Completion Tools Can Memorize Hard-Coded Credentials", FSE 2024 (DOI 10.1145/3660818): https://arxiv.org/abs/2309.07639
+- Huang et al., "Your Code Secret Belongs to Me", FSE 2024 (DOI 10.1145/3660818): https://arxiv.org/abs/2309.07639
 
 ## Not verified
 

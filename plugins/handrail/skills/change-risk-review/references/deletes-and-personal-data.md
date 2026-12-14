@@ -3,7 +3,7 @@
 Last verified: 2026-12-14
 
 Read when a change deletes, moves, truncates or overwrites something whose target is computed (a path, a storage
-prefix, a bulk query) outside a migration or backfill (schema-change-safety covers those, if installed), or when it
+prefix, a bulk query) outside a migration or backfill (schema-change-safety covers those, if available), or when it
 stores personal data in a new field or sends it to a new destination.
 
 ## 1. Computed destructive targets
@@ -42,7 +42,7 @@ Tests to name: "refuses target equal to root", "refuses symlink escaping root", 
 | Retention | A TTL and a deletion path that reaches primary store, replicas, caches, search indexes, analytics copies and exports; state how backups age out | Account deletion that only flips a flag |
 | New destination (vendor, analytics, ad network, error tracker, LLM provider, log sink) | Treat it as sharing: check the team's data processing agreement and consent rules with the data owner; send the minimum fields | Whole user object sent "for context" |
 | Logs and telemetry | Keep out session ids, access tokens, passwords, sensitive personal data, payment data, connection strings, URL userinfo and sensitive query values; mask or hash at the sink; names, emails and phone numbers need special handling | Request or response bodies logged whole; error tracker capturing form fields |
-| Access | Who can read the new field is an authorization question (see access-control-design if installed) | |
+| Access | Who can read the new field is an authorization question (see access-control-design if available) | |
 
 Tests to name: "export includes the new field", "delete removes the user from the index and cache", "log capture of
 the new flow contains no field of class sensitive".

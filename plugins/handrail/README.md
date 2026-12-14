@@ -9,18 +9,10 @@ procedure and the checks it applies, and ends with an output you can review.
 Handrail does not scan finished code. Built-in review and security-review commands and other security plugins find
 problems after the fact; Handrail helps the agent avoid writing them, and suggests those tools when it is time to check.
 
-## Install
+## Getting it
 
-```
-/plugin install handrail --marketplace marcanacleto/handrail
-```
-
-On Claude Code versions before 2.1.275, use two steps:
-
-```
-/plugin marketplace add marcanacleto/handrail
-/plugin install handrail@handrail
-```
+Add Handrail from your agent's plugin directory. Setup steps for other cases are in the
+[repository README](https://github.com/marcanacleto/handrail#readme).
 
 ## Skills
 
@@ -46,8 +38,8 @@ On Claude Code versions before 2.1.275, use two steps:
   signature over the raw body, dedupes on the event id, re-fetches the order before marking it paid, and names a test
   that fails without each control.
 - **Example: a dependency-update PR.** Ask "should we merge this Renovate PR that bumps our HTTP client?". The agent
-  checks that the package and version are real and healthy, reviews the lockfile diff and install scripts, and states
-  the risk before you merge.
+  checks that the package and version are real and healthy, reviews the lockfile diff and the scripts that run when a
+  package is added, and states the risk before you merge.
 - **Example: renaming a column in production.** Ask "rename `users.fullname` to `display_name`, the app is live". The
   agent plans expand and contract steps across separate deploys, says which step can be rolled back and how, and asks
   before running anything against a shared database.

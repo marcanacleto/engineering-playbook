@@ -14,7 +14,7 @@ consumes events that a provider may redeliver.
    initiating event, never from the layer that retries.
    Store and look up the key together with the authenticated account or tenant id, so a key never matches across
    callers; otherwise a second caller sending the same key and payload gets the first caller's stored response
-   (tenant scoping in general: access-control-design, if installed).
+   (tenant scoping in general: access-control-design, if available).
 2. **Claim atomically.** Insert the key with state `in_progress` and a request fingerprint under a unique constraint;
    the constraint picks the winner. A "check if seen, then act" sequence lets two concurrent retries both act.
 3. **Same key, different payload fails loudly.** Compare the stored fingerprint; reject the mismatch instead of

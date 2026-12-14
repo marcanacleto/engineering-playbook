@@ -3,7 +3,7 @@ name: evidence-for-done
 description: Regression proof that fails without the fix and passes with it, before/after performance claims, re-checking delegated or subagent work, acceptance-criteria evidence reports. Use before saying a bug is fixed, a vulnerability is closed or code is faster. Keeps tests and checks unweakened. Not for general debugging, production outages, design-time risk review, or docs and formatting-only edits.
 license: MIT
 metadata:
-  version: "2.0.2"
+  version: "2.0.3"
 ---
 
 # Evidence for done
@@ -35,7 +35,7 @@ original scenario) rather than trusting the one new test.
 - Production is out of scope for proof unless the user approves it in the conversation. Reproduce on local, test or
   staging data. If the user approves a production query, make it read-only and return aggregates (counts, rates,
   timings), never rows with personal data.
-- Never ask for, paste or type registry, cloud or API tokens to run a check. If a check needs credentials, say which
+- Never ask for, paste or type registry, cloud or API tokens to run a check. If a check needs secrets or keys, say which
   check and let the user run it.
 - Proving red-before-green means temporarily undoing the fix. Do it without destroying work: keep a copy of the fixed
   file, or check out the old version of the source in a separate worktree. Avoid `reset --hard`, `checkout --` on

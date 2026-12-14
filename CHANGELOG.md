@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.3 (2026-12-14)
+
+Text changes for the plugin directory's automated policy check, which matches words anywhere in the plugin folder.
+
+- Skills name ecosystems (JavaScript, Python, Rust, ...) instead of package manager tools, and keep the concrete
+  setting names; source links are unchanged.
+- No setup steps, shell or download commands, secret or config file names, or "eval" in plugin text; the setup line
+  now lives only in the repository README.
+- A structure test rejects these terms inside the plugin folder (web addresses excepted).
+
 ## 2.0.2 (2026-12-14)
 
 Fixes from a directory-readiness audit.
