@@ -96,7 +96,7 @@ class ManifestTests(unittest.TestCase):
             self.assertIn(field, plugin)
         icon = (PLUGIN_DIR / plugin["icon"]).resolve()
         self.assertTrue(icon.is_file() and icon.suffix == ".png", f"icon not found: {plugin['icon']}")
-        self.assertTrue(icon.is_relative_to(PLUGIN_DIR.resolve()), "icon must live inside the plugin folder")
+        self.assertEqual(icon, (PLUGIN_DIR / ".claude-plugin" / "icon.png").resolve(), "the directory expects .claude-plugin/icon.png")
 
     def test_no_root_plugin_manifest(self):
         for path in (ROOT / "plugin.json", ROOT / ".claude-plugin" / "plugin.json"):
@@ -110,7 +110,7 @@ class PluginFolderTests(unittest.TestCase):
         self.assertLess(len(files), 512)
         for path in files:
             rel = path.relative_to(PLUGIN_DIR)
-            self.assertTrue(path.suffix in {".md", ".json", ".png"} or path.name.startswith("LICENSE"), f"not allowed: {rel}")
+            self.assertTrue(path.suffix in {".md", ".json", ".png"} or path.name == "LICENSE", f"not allowed: {rel}")
             self.assertNotIn(path.name.lower(), reserved, f"reserved name: {rel}")
             self.assertNotIn(path.name, {".DS_Store", "Thumbs.db"})
             self.assertLess(path.stat().st_size, 256 * 1024, f"too large: {rel}")

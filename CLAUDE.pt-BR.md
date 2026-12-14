@@ -23,9 +23,9 @@ pesquisa de segurança de 2026-12-14 que definiram esse escopo estão em `refere
 ```
 .claude-plugin/marketplace.json        marketplace; source "./plugins/handrail"
 plugins/handrail/                      O PLUGIN: a única pasta que o diretório revisa
-  .claude-plugin/plugin.json           manifesto (campos da listagem, "icon": "./icon.png")
-  icon.png                             ícone da listagem (fica fixo depois do primeiro envio)
-  README.md, LICENSE*, NOTICE.md       README da listagem, licenças e crédito aos projetos de origem
+  .claude-plugin/plugin.json           manifesto (campos da listagem, "icon": "./.claude-plugin/icon.png")
+  .claude-plugin/icon.png              ícone, onde o diretório procura (fica fixo depois do primeiro envio)
+  README.md, LICENSE, NOTICE.md        README da listagem, licença, créditos e licenças dos projetos de origem
   skills/<nome>/SKILL.md               uma pasta por skill
   skills/<nome>/references/*.md        fatos datados e com fonte, um nível só
 tests/                                 testes de estrutura (CI)
@@ -38,7 +38,8 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md  política, canal de vulnerabilidade, nota
 1. **Sem atribuição ao Claude ou à Anthropic** em commits, PRs, tags, releases ou arquivos publicados. Antes de qualquer
    push, conferir `git log --format=%B origin/main..HEAD`.
 2. **Sem push nem merge na `main` sem aprovação explícita do mantenedor.** Trabalhar em branch.
-3. **A pasta do plugin só tem `.md`, `.json`, `.png` e `LICENSE*`.** Nada de scripts, hooks, servidores MCP, linhas
+3. **A pasta do plugin só tem `.md`, `.json`, `.png` e um `LICENSE`.** O diretório recusa extensões
+   desconhecidas como `LICENSE.upstream`; as licenças dos projetos de origem ficam no `NOTICE.md`. Nada de scripts, hooks, servidores MCP, linhas
    `#!`, arquivos chamados `CLAUDE.md` ou `AGENTS.md`, nem texto mandando instalar código. A verificação automática do
    diretório procura palavras em toda a pasta do plugin, inclusive no README e no `plugin.json`: passos de instalação,
    comandos de download e de shell, nomes de gerenciadores de pacotes, `$VARIAVEIS` e nomes de arquivos de
@@ -70,6 +71,8 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md  política, canal de vulnerabilidade, nota
 - 2.0.2 (2026-12-14): correções para o envio (ícone declarado, texto de privacidade, `evidence-for-done` mais
   restrita).
 - 2.0.3 (2026-12-14): texto do plugin sem as palavras que a verificação do diretório barra.
+- 2.0.4 (2026-12-14): correções da validação do portal (licenças no NOTICE, ícone em `.claude-plugin/`, descrições
+  entre aspas).
 - Avisar a Anthropic de mudanças materiais depois da listagem (política 3H do diretório).
 
 ## Antes de cada commit

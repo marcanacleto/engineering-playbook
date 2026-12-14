@@ -3,7 +3,7 @@ name: change-risk-review
 description: "Webhook receivers, server-side fetches of user URLs (SSRF), file uploads, retried payments or other effects, new secrets or security config, code deleting computed paths, personal data sent somewhere new: designs each control while coding, with a test that fails without it. Not for auditing existing code or diffs, authorization, LLM prompt and tool risks, migration mechanics or dependencies."
 license: MIT
 metadata:
-  version: "2.0.3"
+  version: "2.0.4"
 ---
 
 # Change risk review
