@@ -1,4 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
 .DS_Store
 Thumbs.db
-node_modules/
-.playbook/
+# local tooling and notes
+reference/
+graphify-out/
+.graphifyignore
+.claude/*
+!.claude/rules/
+CLAUDE.local.md

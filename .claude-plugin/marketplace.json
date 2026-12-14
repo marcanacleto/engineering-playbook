@@ -1,16 +1,21 @@
 {
-  "name": "engineering-playbook",
-  "description": "A complete, agent-agnostic engineering skill pack.",
-  "owner": { "name": "Marcos Carvalho", "url": "https://github.com/marcanacleto" },
+  "name": "handrail",
+  "owner": {
+    "name": "marcanacleto",
+    "url": "https://github.com/marcanacleto"
+  },
+  "metadata": {
+    "description": "Handrail: security and data guardrails for agent-written code."
+  },
   "plugins": [
     {
-      "name": "engineering-playbook",
-      "version": "1.0.0",
-      "source": "./",
-      "description": "Clarify, design, plan, build test-first, debug, review, secure, release and operate.",
+      "name": "handrail",
+      "source": "./plugins/handrail",
+      "description": "Security and data guardrails while writing code: authorization, LLM features, trust boundaries, dependencies, schema changes, evidence of done.",
+      "version": "2.0.0",
+      "category": "security",
       "homepage": "https://github.com/marcanacleto/engineering-playbook",
-      "license": "MIT",
-      "keywords": ["skills", "engineering", "tdd", "debugging", "code-review", "security", "release"]
+      "license": "MIT"
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "name": "handrail",
+  "displayName": "Handrail",
+  "version": "2.0.0",
+  "description": "Guardrails for the security and data mistakes AI coding agents make while writing code: authorization and tenant isolation, LLM and agent features, external trust boundaries, dependency intake, live schema changes, and evidence that work is done.",
+  "author": {
+    "name": "marcanacleto",
+    "url": "https://github.com/marcanacleto"
+  },
+  "homepage": "https://github.com/marcanacleto/engineering-playbook",
+  "repository": "https://github.com/marcanacleto/engineering-playbook",
+  "documentationUrl": "https://github.com/marcanacleto/engineering-playbook#readme",
+  "supportUrl": "https://github.com/marcanacleto/engineering-playbook/issues",
+  "privacyPolicyUrl": "https://github.com/marcanacleto/engineering-playbook/blob/main/PRIVACY.md",
+  "license": "MIT",
+  "keywords": ["security", "authorization", "multi-tenant", "llm-security", "supply-chain", "database-migrations", "threat-modeling", "definition-of-done"]
+}
