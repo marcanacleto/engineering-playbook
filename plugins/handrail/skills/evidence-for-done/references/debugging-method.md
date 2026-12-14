@@ -79,7 +79,7 @@ These add to the stop reasons in [long-runs-and-handoffs.md](long-runs-and-hando
 - Several fixes in a row failed (three is a reasonable default), or each fix surfaces a new failure somewhere else:
   the model of the problem is probably wrong. Summarize what was tried and what each result ruled out, and ask
   before another attempt.
-- The next experiment needs production access, destructive data operations, credentials, or a change outside the
+- The next experiment needs production access, destructive data operations, secrets or keys, or a change outside the
   repository.
 - The reproduction depends on data or environment you cannot see.
 

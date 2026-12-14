@@ -20,7 +20,7 @@ injection attempts before deploying.
   and treat a single failure of a deterministic control (gate, filter, renderer) as a bug. A rate measured on one
   model does not transfer to another.
 - Keep the cases in the repository as fixtures and run them in CI where the model can be called with test
-  credentials supplied by CI, never typed by the agent.
+  secrets supplied by CI, never typed by the agent.
 
 ## 2. Case catalog
 

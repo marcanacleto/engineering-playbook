@@ -4,14 +4,14 @@ Last verified: 2026-12-14
 
 Read when the change touches a vector or keyword search index, RAG ingestion, agent memory, conversation history,
 summaries of conversations, or a semantic or response cache. Authorization of ordinary routes and the tenant
-predicate on normal queries belong to access-control-design (if installed); this file covers what reaches the
+predicate on normal queries belong to access-control-design (if available); this file covers what reaches the
 model's context.
 
 ## 1. Retrieval applies the caller's authorization
 
 | Decision | Choose | Red flag |
 |---|---|---|
-| Partition | tenant field or index per tenant, and tenant in cache keys: access-control-design, if installed; here, per-document ACL metadata for within-tenant permissions, evaluated for the end user | chunks carrying no ACL beyond the tenant, so every user in the tenant retrieves everything |
+| Partition | tenant field or index per tenant, and tenant in cache keys: access-control-design, if available; here, per-document ACL metadata for within-tenant permissions, evaluated for the end user | chunks carrying no ACL beyond the tenant, so every user in the tenant retrieves everything |
 | Where the filter runs | inside the vector or search query (pre-filter), with tenant and principal ids taken from the verified session | top-k first, then filter in application code; or no filter because "the model will only answer about the user's data" |
 | Whose permissions | the end user making the request, evaluated now | the indexer's or service account's permissions; ACLs copied at ingest time and never refreshed |
 | Permission changes | re-check document access at query time against the current policy, or re-index ACLs on every share, unshare and membership change | revoked users still retrieving chunks until a nightly rebuild |
@@ -28,7 +28,7 @@ through ranking and snippets.
   against ownership. Shared or exported conversations get their own access rule.
 - Summaries, titles and embeddings of conversations inherit the conversation's owner and tenant.
 - A semantic or response cache keyed by prompt text alone serves one user's answer to another. Tenant in cache keys:
-  access-control-design, if installed. Here, also key it by the user's permission scope, or do not cache answers
+  access-control-design, if available. Here, also key it by the user's permission scope, or do not cache answers
   built from private context (derived rule).
 - Multi-agent or sub-agent calls carry the originating user's identity; a sub-agent does not get wider context than
   the user could see (ASI03, ASI07).
@@ -44,7 +44,7 @@ through ranking and snippets.
 | Unverified memory does not decide | such rows are not used to choose recipients, amounts or permissions | derived |
 | Rollback and trust weighting | snapshots or rollback, quarantine of suspected poisoned entries; retrieval weighted by trust and tenancy | ASI06 |
 | No self re-ingestion as trusted | the assistant's own outputs, when stored, are labeled model-generated and retrieved as untrusted data, never promoted to trusted memory automatically | ASI06 |
-| User control | the user can see and delete what is remembered (overlaps with change-risk-review trigger 7, if installed) | derived |
+| User control | the user can see and delete what is remembered (overlaps with change-risk-review trigger 7, if available) | derived |
 
 Poisoning of training or retrieval data is LLM04:2025 and LLM08:2025; memory and context poisoning in agents is ASI06.
 

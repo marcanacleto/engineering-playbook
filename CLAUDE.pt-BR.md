@@ -39,8 +39,12 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md  política, canal de vulnerabilidade, nota
    push, conferir `git log --format=%B origin/main..HEAD`.
 2. **Sem push nem merge na `main` sem aprovação explícita do mantenedor.** Trabalhar em branch.
 3. **A pasta do plugin só tem `.md`, `.json`, `.png` e `LICENSE*`.** Nada de scripts, hooks, servidores MCP, linhas
-   `#!`, arquivos chamados `CLAUDE.md` ou `AGENTS.md`, nem texto mandando instalar código (`git clone`, `curl`,
-   `pip install`, `npx`...). A única linha de instalação permitida é `/plugin install`.
+   `#!`, arquivos chamados `CLAUDE.md` ou `AGENTS.md`, nem texto mandando instalar código. A verificação automática do
+   diretório procura palavras em toda a pasta do plugin, inclusive no README e no `plugin.json`: passos de instalação,
+   comandos de download e de shell, nomes de gerenciadores de pacotes, `$VARIAVEIS` e nomes de arquivos de
+   configuração ou de segredos são recusados mesmo quando inofensivos (recusa de um plugin irmão em 2026-12). Cite o
+   ecossistema, não a ferramenta; a linha `/plugin install` fica só no README da raiz.
+   `test_no_terms_the_directory_check_flags` garante isso.
 4. **As skills seguem a política do diretório.**
    - Frontmatter só com `name`, `description`, `license` e `metadata`.
    - Descrição com no máximo 400 caracteres e uma cláusula "Not for".
@@ -65,6 +69,7 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md  política, canal de vulnerabilidade, nota
 - 2.0.1 (2026-12-14): repositório renomeado para `marcanacleto/handrail` e manifesto antigo da 1.0.0 removido da raiz.
 - 2.0.2 (2026-12-14): correções para o envio (ícone declarado, texto de privacidade, `evidence-for-done` mais
   restrita).
+- 2.0.3 (2026-12-14): texto do plugin sem as palavras que a verificação do diretório barra.
 - Avisar a Anthropic de mudanças materiais depois da listagem (política 3H do diretório).
 
 ## Antes de cada commit

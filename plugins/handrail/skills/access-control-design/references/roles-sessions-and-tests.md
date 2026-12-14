@@ -50,7 +50,7 @@ In practice:
 - An LLM tool call that reads or changes data goes through the same policy point as the equivalent HTTP request, with
   the end user's identity. Model output naming an id or tenant is a selector to be checked, like any client input.
   Tool permissions, confirmation of consequential actions and prompt injection belong to LLM feature design (the
-  llm-feature-security skill, if installed).
+  llm-feature-security skill, if available).
 
 ## 4. Negative test design
 
@@ -63,7 +63,7 @@ In practice:
 - Deny-by-default test: enumerate registered routes and methods and fail if any lacks a policy entry or an explicit
   public marker.
 - Passing functional tests say nothing about these cells. For proving a test fails without the check, see
-  evidence-for-done, if installed.
+  evidence-for-done, if available.
 
 ## 5. Denials and logging
 

@@ -3,7 +3,7 @@ name: change-risk-review
 description: "Webhook receivers, server-side fetches of user URLs (SSRF), file uploads, retried payments or other effects, new secrets or security config, code deleting computed paths, personal data sent somewhere new: designs each control while coding, with a test that fails without it. Not for auditing existing code or diffs, authorization, LLM prompt and tool risks, migration mechanics or dependencies."
 license: MIT
 metadata:
-  version: "2.0.2"
+  version: "2.0.3"
 ---
 
 # Change risk review
@@ -14,7 +14,7 @@ writing, and each control has a test that fails without it. Run this only when t
 triggers below. Otherwise say "change-risk-review skipped: none of the seven boundary triggers" and continue.
 
 Authorization, roles and tenant isolation are covered by access-control-design. Personal data sent to an LLM provider
-is trigger 7 here; prompt, tool and retrieval risks belong to llm-feature-security (advisory: use them if installed).
+is trigger 7 here; prompt, tool and retrieval risks belong to llm-feature-security (advisory: use them if available).
 
 | # | Trigger in the change | Decide before writing the handler | Read when |
 |---|---|---|---|
@@ -23,7 +23,7 @@ is trigger 7 here; prompt, tool and retrieval risks belong to llm-feature-securi
 | 3 | File upload, archive extraction, user-supplied filename | type allowlist, generated name, size and decompressed-size caps, storage location | same file: any upload or extraction |
 | 4 | Retried or redelivered external effect (charge, email, queue publish, webhook consumer, write API) | key from the intent, scoped to the caller, atomic claim, the "unknown" outcome, key retention | [idempotent-retries](references/idempotent-retries.md): any effect that must happen once |
 | 5 | New secret (API key, signing key, token, password), or a config value or env var that changes security behavior (TLS, debug, CORS, cookie flags, a verification or rate-limit toggle) | where it lives, how it reaches the process, behavior when missing, rotation | [secrets-and-config](references/secrets-and-config.md): any credential or security setting |
-| 6 | Delete, move, truncate or overwrite with a computed target (path, prefix, bulk query), outside a migration or backfill (schema-change-safety covers those, if installed) | allowlisted root, minimum depth, ownership evidence | [deletes-and-personal-data](references/deletes-and-personal-data.md): any computed destructive target |
+| 6 | Delete, move, truncate or overwrite with a computed target (path, prefix, bulk query), outside a migration or backfill (schema-change-safety covers those, if available) | allowlisted root, minimum depth, ownership evidence | [deletes-and-personal-data](references/deletes-and-personal-data.md): any computed destructive target |
 | 7 | Personal data stored in a new field or sent to a new destination (vendor, analytics, log sink, LLM provider) | class, purpose, retention, deletion reach, redaction at the sink | same file: any new personal field or destination |
 
 ## Agent guardrail
@@ -36,7 +36,7 @@ is trigger 7 here; prompt, tool and retrieval risks belong to llm-feature-securi
   or mock transport for fetches, never a real metadata or internal address; a throwaway temp directory or in-memory
   filesystem as the root for uploads, archives and deletes, never a real path. If no fake is cheap, record the test as
   "fails without control: not run" with the reason.
-- Never ask for, print or type secrets. Do not open secret files (`.env`, key files) or print environment variables;
+- Never ask for, print or type secrets. Do not open environment files or key files, or print environment variables;
   check presence by name only. Refer to secrets by name and location ("the signing secret in the secret store"); the
   user or CI supplies values. If you see a live secret in the repo or output, stop and tell the user it needs
   revocation and rotation; do not copy it anywhere.
@@ -54,7 +54,7 @@ is trigger 7 here; prompt, tool and retrieval risks belong to llm-feature-securi
    comment is not a control.
 4. **Write the proving test with the code.** Each control gets the test named in the table below (or a stronger
    one), shown failing with the control disabled on a copy or a separate worktree, never by discarding work, and only
-   against the fakes named in the guardrail (evidence-for-done describes the red-then-green method, if installed).
+   against the fakes named in the guardrail (evidence-for-done describes the red-then-green method, if available).
 5. **Residual risk table.** List only what is left after step 3. Each row gets one response: mitigate, eliminate,
    transfer or accept; accept needs a named owner and an expiry date.
 6. **Record.** Draft the result as PR-description text, or as an ADR if the repo keeps them. Show it; write files or
@@ -68,7 +68,7 @@ is trigger 7 here; prompt, tool and retrieval risks belong to llm-feature-securi
 | 2 | `get(user_url)` with default client; redirects followed; host checked by substring or suffix; DNS resolved for the check and again for the connection | rejects `169.254.169.254` and `[::ffff:127.0.0.1]`; rejects redirect to internal host; rejects name resolving to a private address (all through a stub resolver) |
 | 3 | user filename joined into a storage path; extract-all on an uploaded archive; client Content-Type trusted; no size cap at the proxy or the app | rejects `../` and absolute entries; rejects oversized decompressed archive; stored name is generated, not the upload name |
 | 4 | random key per attempt; key not scoped to the caller; check-then-insert dedupe; timeout treated as failure and retried blindly; key retention shorter than the redelivery window | two concurrent requests with one key give one effect; same key with a different payload is rejected; same key from two accounts gives two effects; retry after timeout does not duplicate |
-| 5 | missing secret falls back to an example or development default; secret in an image layer, client bundle or log line; a production switch that turns verification off | app refuses to start without the secret; log capture contains no secret value; flag service unreachable leaves the control on |
+| 5 | missing secret falls back to an example or development default; secret in an image layer, client build output or log line; a production switch that turns verification off | app refuses to start without the secret; log capture contains no secret value; flag service unreachable leaves the control on |
 | 6 | delete target built from input or config with no root check; fallback to a broader path when a value is empty; recursive delete on a resolved symlink | refuses target equal to root; refuses symlink escaping root; refuses unowned target; empty input deletes nothing |
 | 7 | new personal field logged or sent to analytics; no TTL; account deletion flips a flag only | export lists the new field; delete removes it from index, cache and replicas named in the review; log capture is redacted |
 
@@ -109,7 +109,7 @@ response; any production query run, with the approval and aggregate result only;
 the change safe: say which risks were reduced, by what, and what remains. Tests passing are not evidence of security
 by themselves (why: references/webhooks-ssrf-uploads.md, section 4).
 
-If your agent is Claude Code: suggest the user run /security-review on the finished diff, and, if the claude-security plugin is installed and available on their plan, /claude-security:threat-model to draft a threat model file they can name in later scan requests (verified 2026-12-14).
+If your agent is Claude Code: suggest the user run /security-review on the finished diff, and, if the claude-security plugin is available on their plan, /claude-security:threat-model to draft a threat model file they can name in later scan requests (verified 2026-12-14).
 
 ## Make it stick
 

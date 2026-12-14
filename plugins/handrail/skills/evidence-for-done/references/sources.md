@@ -68,4 +68,4 @@ research basis cite AutoSD and Agentless above.
 - The exact text of the section on over-verification in current-model prompting guidance was not read; the
   proportionality rule rests on the best-practices page above.
 - Numbers for Self-Debug, Reflexion and AutoCodeRover were not re-checked and are not cited.
-- No eval of this skill has been run; its effect on outcomes is not measured.
+- No evaluation of this skill has been run; its effect on outcomes is not measured.

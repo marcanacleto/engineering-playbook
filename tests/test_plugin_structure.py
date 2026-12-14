@@ -36,6 +36,20 @@ INSTALL_TEXT = re.compile(
     r"\byarn\s+(add|install)\b|brew\s+install|apt(-get)?\s+install|cargo\s+install|go\s+install",
     re.IGNORECASE,
 )
+# The directory's automated policy check matches words anywhere in the plugin folder (README and plugin.json
+# included): install steps, download and shell commands, package manager names, $VARIABLES and names of config or
+# secret files. Web addresses are stripped before matching.
+FLAGGED_TERMS = re.compile(
+    r"\b(npm|npx|pnpm|yarn|pip3?|pipx|poetry|uv|conda|cargo|gem|bundler?|composer|nuget|brew|apt(-get)?|yum|dnf|"
+    r"choco|winget|scoop|maven|mvn|gradle|deno|bun)\b"
+    r"|\b(curl|wget|bash|zsh|powershell|chmod|sudo|eval|exec)\b|git\s+clone|go\s+(get|install)"
+    r"|\$\{?[A-Z_][A-Z0-9_]{2,}\}?"
+    r"|\.mcp\.json|\.env\b|\.npmrc|\.pypirc|\.netrc|\bcredentials\b|id_rsa|settings(\.local)?\.json|plugin\.json"
+    r"|package(-lock)?\.json|requirements\.txt|\.git-credentials|kubeconfig"
+    r"|\b(install|installs|installed|installing|download|downloads)\b",
+    re.IGNORECASE,
+)
+URL = re.compile(r"https?://\S+")
 
 
 def frontmatter(text: str) -> tuple[dict[str, str], list[str]]:
@@ -108,9 +122,18 @@ class PluginFolderTests(unittest.TestCase):
             if path.suffix != ".md":
                 continue
             for line in path.read_text(encoding="utf-8").splitlines():
-                if "/plugin install" in line or "/plugin marketplace add" in line:
-                    continue
                 self.assertIsNone(INSTALL_TEXT.search(line), f"install text in {path.relative_to(PLUGIN_DIR)}: {line.strip()}")
+
+    def test_no_terms_the_directory_check_flags(self):
+        hits = []
+        for path in plugin_files():
+            if path.suffix not in (".md", ".json"):
+                continue
+            for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                m = FLAGGED_TERMS.search(URL.sub("", line))
+                if m:
+                    hits.append(f"{path.relative_to(PLUGIN_DIR)}:{n}: {m.group(0)}")
+        self.assertEqual(hits, [], "terms the directory check flags; the setup line belongs in the root README only")
 
     def test_no_hidden_or_bidi_characters(self):
         hidden = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]")
@@ -126,10 +149,11 @@ class PluginFolderTests(unittest.TestCase):
                 continue
             self.assertIsNone(pattern.search(path.read_text(encoding="utf-8")), path.name)
 
-    def test_readme_has_examples_and_install_line(self):
+    def test_readme_has_examples_and_setup_line_only_at_root(self):
         readme = (PLUGIN_DIR / "README.md").read_text(encoding="utf-8")
         self.assertGreaterEqual(len(without_code_blocks(readme).split()), 40)
-        self.assertIn("/plugin install handrail", readme)
+        self.assertNotIn("/plugin install", readme)
+        self.assertIn("/plugin install handrail", (ROOT / "README.md").read_text(encoding="utf-8"))
         examples = re.findall(r"^\s*[-*]\s+\*\*Example", readme, re.M) + re.findall(r"^#{2,4}\s+Example", readme, re.M)
         self.assertGreaterEqual(len(examples), 3, "README needs at least three examples")
 

@@ -59,10 +59,10 @@ review or pass only the visible text marked as incomplete.
 |---|---|---|
 | Markdown or HTML image in model output | renderer fetches `https://attacker/?d=<data>` with no click | do not auto-load remote images from model output; allow only listed domains or serve through your proxy; CSP `img-src` limited to your origins (derived rule, see Not verified) |
 | Link in model output | user clicks a URL carrying data in path or query | show the full destination; strip or neutralize links to domains outside an allowlist; no auto-preview fetch of model-emitted links (derived rule) |
-| Tool argument | model calls send, post, fetch or write with data in a body, URL or recipient | egress allowlist per tool, recipient allowlist or approval showing the exact arguments; log and alert on a "sensitive read then external send" chain (ASI02), and require approval for it or block it (derived rule); redirect policy and connect-time IP validation for a fetch tool: change-risk-review trigger 2, if installed |
+| Tool argument | model calls send, post, fetch or write with data in a body, URL or recipient | egress allowlist per tool, recipient allowlist or approval showing the exact arguments; log and alert on a "sensitive read then external send" chain (ASI02), and require approval for it or block it (derived rule); redirect policy and connect-time IP validation for a fetch tool: change-risk-review trigger 2, if available |
 | Code execution | generated code opens a socket or DNS lookup | sandbox with no network egress and no secrets (ASI05) |
 | Memory or shared index | data written where another user or session retrieves it | per-tenant namespaces, scanned writes, provenance (see context-isolation.md) |
-| Logs and traces | prompts with other users' data shipped to a third-party log sink | redaction at the sink (change-risk-review trigger 7, if installed) |
+| Logs and traces | prompts with other users' data shipped to a third-party log sink | redaction at the sink (change-risk-review trigger 7, if available) |
 
 Sanitize HTML and Markdown in rendered model output and apply a strict CSP (LLM05:2025). Output keyword filtering is
 not enough. One vendor reports deterministically blocking the Markdown-image channel and extending the fix to some
@@ -71,7 +71,7 @@ untrusted link generation; the mechanism is not published in detail.
 ## 5. Output handling checks while writing
 
 - Output format defined and checked by code (schema or structured output), not by asking the model to comply.
-- Encoding chosen for the sink: HTML-encode for web, parameters for SQL, no shell or `eval`.
+- Encoding chosen for the sink: HTML-encode for web, parameters for SQL, no shell or dynamic code evaluation.
 - Model-emitted ids, tenants, recipients and URLs are selectors to check, like any client input.
 
 ## Sources

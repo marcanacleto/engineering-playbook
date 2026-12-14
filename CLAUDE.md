@@ -40,8 +40,11 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md  policy, vulnerability channel, release no
    `git log --format=%B origin/main..HEAD`.
 2. **No push or merge to `main` without the maintainer's explicit approval.** Work on a branch.
 3. **The plugin folder holds only `.md`, `.json`, `.png` and `LICENSE*`**: no scripts, hooks, MCP servers, `#!` lines,
-   files named `CLAUDE.md`/`AGENTS.md`, or text telling anyone to install code (`git clone`, `curl`, `pip install`,
-   `npx`, ...). The only install line allowed is `/plugin install`.
+   files named `CLAUDE.md`/`AGENTS.md`, or text telling anyone to install code. The directory's automated check matches
+   words anywhere in the plugin folder, README and `plugin.json` included: setup steps, download and shell commands,
+   package manager names, `$VARIABLES` and names of config or secret files are rejected, even when harmless (a
+   2026-12 rejection of a sibling plugin). Name ecosystems, not tools; keep the `/plugin install` line in the root
+   README only. `test_no_terms_the_directory_check_flags` enforces this.
 4. **Skills stay policy-compliant:** frontmatter only `name`, `description`, `license`, `metadata`; description at most
    400 characters with a "Not for" clause; `SKILL.md` at most 150 lines; no coercive or always-on triggers, no chaining
    other skills as required; the agent never edits settings, CLAUDE.md, memory or hooks on its own; production writes,
@@ -61,6 +64,7 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md  policy, vulnerability channel, release no
   directory; the plugin name is permanent after the first release.
 - 2.0.1 (2026-12-14): repository renamed to `marcanacleto/handrail`, leftover 1.0.0 root manifest removed.
 - 2.0.2 (2026-12-14): directory-readiness fixes (icon declared, privacy wording, narrower `evidence-for-done`).
+- 2.0.3 (2026-12-14): plugin text cleared of the words the directory check flags.
 - Tell Anthropic about material changes after listing (directory policy 3H).
 
 ## Before every commit

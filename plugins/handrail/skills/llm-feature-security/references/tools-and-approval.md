@@ -4,7 +4,7 @@ Last verified: 2026-12-14
 
 Read when the model can call any tool or function, when an MCP server is added or written, or when an action
 changes data, sends, pays, publishes, deletes or grants. The tool's call into your own data goes through the same
-policy point as the equivalent HTTP route (access-control-design, if installed); this file covers what is specific
+policy point as the equivalent HTTP route (access-control-design, if available); this file covers what is specific
 to a model choosing the call.
 
 ## 1. Narrow tools (least agency)
@@ -22,7 +22,7 @@ Expose only the tools this feature needs, and only the functions inside each too
 Agentic behavior where it is not needed widens the attack surface without adding value (the agentic list's
 least-agency principle).
 
-## 2. Credentials and identity
+## 2. Secrets and identity
 
 | Decision | Choose | Red flag |
 |---|---|---|
@@ -31,7 +31,7 @@ least-agency principle).
 | Token audience | tokens issued for the server that receives them; no passthrough of a user's token to an API it was not issued for (MCP 2026-07-28) | forwarding the inbound bearer token downstream |
 | Scopes | minimal initial scopes, step-up when a privileged tool is first used; no wildcard scopes | `*`, `admin`, every scope requested up front |
 | State across calls | handles bound server-side to the user id from the verified token; possession of a handle is not authentication | cart or workflow id accepted from any caller |
-| Model access to secrets | none; the application attaches credentials outside the model | API keys in prompts or tool descriptions |
+| Model access to secrets | none; the application attaches keys and tokens outside the model | API keys in prompts or tool descriptions |
 
 ## 3. The policy gate (before every tool execution)
 
