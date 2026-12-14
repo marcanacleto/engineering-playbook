@@ -82,7 +82,8 @@ class ManifestTests(unittest.TestCase):
             self.assertIn(field, plugin)
 
     def test_no_root_plugin_manifest(self):
-        self.assertFalse((ROOT / "plugin.json").exists(), "duplicate plugin.json at repository root")
+        for path in (ROOT / "plugin.json", ROOT / ".claude-plugin" / "plugin.json"):
+            self.assertFalse(path.exists(), f"plugin manifest at repository root: {path.relative_to(ROOT)}")
 
 
 class PluginFolderTests(unittest.TestCase):

@@ -58,6 +58,7 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md  policy, vulnerability channel, release no
 - 2.0.0 (2026-12-10, branch `release/2.0.0`): rewrite from 40 skills to 6, renamed to Handrail, refocused on
   security on 2026-12-14. Not yet submitted to the
   directory; the plugin name is permanent after the first release.
+- 2.0.1 (2026-12-14): repository renamed to `marcanacleto/handrail`, leftover 1.0.0 root manifest removed.
 - Tell Anthropic about material changes after listing (directory policy 3H).
 
 ## Before every commit

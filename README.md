@@ -15,13 +15,13 @@ chain. It complements, and does not replace, built-in security review and scanni
 ## Install
 
 ```
-/plugin install handrail --marketplace marcanacleto/engineering-playbook
+/plugin install handrail --marketplace marcanacleto/handrail
 ```
 
 On Claude Code versions before 2.1.275, use two steps:
 
 ```
-/plugin marketplace add marcanacleto/engineering-playbook
+/plugin marketplace add marcanacleto/handrail
 /plugin install handrail@handrail
 ```
 

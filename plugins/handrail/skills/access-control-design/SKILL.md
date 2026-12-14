@@ -3,7 +3,7 @@ name: access-control-design
 description: Authorization, permissions, RBAC, multi-tenant isolation, RLS, admin-only routes, invites, role or ownership changes, mass assignment, fixing a reported IDOR: design who may do what in a handler, query or job on client-supplied ids or tenant data. Not for scanning existing code, login or MFA, cloud IAM, Kubernetes RBAC, database GRANTs, LLM tool permissions, or webhook, SSRF or upload boundaries.
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Access control design

@@ -24,4 +24,4 @@ conversations is governed by their own terms and privacy policy, not by this plu
 ## Changes and contact
 
 Changes to this policy are recorded in this file's history on GitHub. Questions:
-https://github.com/marcanacleto/engineering-playbook/issues
+https://github.com/marcanacleto/handrail/issues
