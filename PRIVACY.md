@@ -14,7 +14,8 @@ choose to share with the agent in the conversation.
 Nothing. The plugin:
 
 - has no code, scripts, hooks or MCP servers;
-- makes no network requests and uses no connectors;
+- makes no network requests of its own and uses no connectors (some skills ask your agent to look up public package
+  registries and advisories, or to run your project's own commands, in your environment and under your permissions);
 - does not store conversation content, memory or files;
 - has no analytics, telemetry or tracking.
 

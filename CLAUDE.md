@@ -24,7 +24,8 @@ this scope live in `reference/audit/` (git-ignored, local only).
 ```
 .claude-plugin/marketplace.json        marketplace; source "./plugins/handrail"
 plugins/handrail/                      THE PLUGIN: the only folder the directory reviews
-  .claude-plugin/plugin.json, icon.png manifest and listing icon (icon is fixed after first submission)
+  .claude-plugin/plugin.json           manifest (listing fields, "icon": "./icon.png")
+  icon.png                             listing icon (fixed after first submission)
   README.md, LICENSE*, NOTICE.md       listing README, licenses and upstream attribution
   skills/<name>/SKILL.md               one folder per skill
   skills/<name>/references/*.md        dated, sourced facts, one level deep
@@ -59,6 +60,7 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md  policy, vulnerability channel, release no
   security on 2026-12-14. Not yet submitted to the
   directory; the plugin name is permanent after the first release.
 - 2.0.1 (2026-12-14): repository renamed to `marcanacleto/handrail`, leftover 1.0.0 root manifest removed.
+- 2.0.2 (2026-12-14): directory-readiness fixes (icon declared, privacy wording, narrower `evidence-for-done`).
 - Tell Anthropic about material changes after listing (directory policy 3H).
 
 ## Before every commit

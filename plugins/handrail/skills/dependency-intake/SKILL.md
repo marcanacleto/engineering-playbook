@@ -3,7 +3,7 @@ name: dependency-intake
 description: "Third-party dependency and supply-chain decisions: add, upgrade or remove a package, CI action or container image; Dependabot or Renovate PRs; lockfile diffs; audit or CVE findings; a compromised package. Verifies the package is real, healthy, licensed and fit, gates install scripts, triages by reachability. Not for scanning your own code, releasing your own package, or running a live outage."
 license: MIT
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
 ---
 
 # Dependency intake
@@ -134,7 +134,8 @@ REVIEW.md rules below are merged to the default branch (root REVIEW.md needs v2.
 
 ## Make it stick
 
-Show these to the user as text they may adopt; write a repo file only if they ask for it now.
+Show these to the user as text they may adopt; write a repo file only if they ask for it now. Do not edit
+agent settings, instruction files, memory or hooks to enforce these.
 
 - REVIEW.md rules:
   - "A lockfile change with a new registry host, git or tarball source, or an integrity change without a version
@@ -145,5 +146,5 @@ Show these to the user as text they may adopt; write a repo file only if they as
     workflow dependency lockfile) is Important."
 - Session goal condition: "every audit finding in this PR has a reachability verdict and either a fix or an exception
   with owner and expiry".
-- Stop hook idea: a check that refuses to end the turn while the lockfile is modified but the PR text lacks the
-  dependency decision block.
+- Stop hook idea (described, not provided): a check that refuses to end the turn while the lockfile is modified but
+  the PR text lacks the dependency decision block.
