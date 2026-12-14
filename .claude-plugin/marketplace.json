@@ -12,7 +12,7 @@
       "name": "handrail",
       "source": "./plugins/handrail",
       "description": "Security and data guardrails while writing code: authorization, LLM features, trust boundaries, dependencies, schema changes, evidence of done.",
-      "version": "2.0.4",
+      "version": "2.0.5",
       "category": "security",
       "homepage": "https://github.com/marcanacleto/handrail",
       "license": "MIT"

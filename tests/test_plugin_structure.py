@@ -42,14 +42,25 @@ INSTALL_TEXT = re.compile(
 FLAGGED_TERMS = re.compile(
     r"\b(npm|npx|pnpm|yarn|pip3?|pipx|poetry|uv|conda|cargo|gem|bundler?|composer|nuget|brew|apt(-get)?|yum|dnf|"
     r"choco|winget|scoop|maven|mvn|gradle|deno|bun)\b"
-    r"|\b(curl|wget|bash|zsh|powershell|chmod|sudo|eval|exec)\b|git\s+clone|go\s+(get|install)"
-    r"|\$\{?[A-Z_][A-Z0-9_]{2,}\}?"
-    r"|\.mcp\.json|\.env\b|\.npmrc|\.pypirc|\.netrc|\bcredentials\b|id_rsa|settings(\.local)?\.json|plugin\.json"
-    r"|package(-lock)?\.json|requirements\.txt|\.git-credentials|kubeconfig"
-    r"|\b(install|installs|installed|installing|download|downloads)\b",
+    r"|\b(curl|wget|bash|zsh|powershell|chmod|sudo|eval|exec)\b|git\s+clone|go\s+(get|install|mod)"
+    r"|\$\{?[A-Za-z_][\w.]*\}?"
+    r"|\.mcp\.json|\.env\b|\.npmrc|\.pypirc|\.netrc|\bcredentials?\b|id_rsa|settings(\.local)?\.json|plugin\.json"
+    r"|package(-lock)?\.json|requirements\.txt|\.git-credentials|kubeconfig|go\.(mod|sum)|Dockerfile"
+    r"|\b(install|installs|installed|installing|download|downloads)\b"
+    # agent files and config paths, hook names, CLI options and slash commands
+    r"|\b(CLAUDE|AGENTS|GEMINI|REVIEW|SKILL)(\.local)?\.md\b|~/|\.cursorrules"
+    r"|\b(SessionStart|SessionEnd|PreToolUse|PostToolUse|UserPromptSubmit|SubagentStop|PreCompact)\b|\bhooks?\b"
+    r"|(?<![\w-])--[a-z][\w-]+|(?<![\w/.:#])/[a-z][a-z-]{2,}\b"
+    # addresses, character codes, code-like names, links that are not plain [text](target)
+    r"|\b\d{1,3}(\.\d{1,3}){3}\b|\blocalhost\b|::1\b|\bfd00::"
+    r"|&#?\w+;|\\u[0-9a-fA-F]{4}"
+    r"|\b(window|document|location|process|crypto|hmac|os|subprocess)\.\w+|\w+\(\)"
+    r"|\[[^\]]*\]\([^)]*\s[^)]*\)|<https?://",
     re.IGNORECASE,
 )
-URL = re.compile(r"https?://\S+")
+# A code span may hold SQL or a plain word, not a key, header, function, path, flag or identifier.
+RISKY_CODE_SPAN = re.compile(r"`([^`]*([=/$~]|--|\.\w|\(\)|[a-z][A-Z]|^[A-Z][a-z]+-[A-Z])[^`]*)`")
+URL = re.compile(r"https?://[^\s)>\]]+")
 
 
 def frontmatter(text: str) -> tuple[dict[str, str], list[str]]:
@@ -130,9 +141,12 @@ class PluginFolderTests(unittest.TestCase):
             if path.suffix not in (".md", ".json"):
                 continue
             for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-                m = FLAGGED_TERMS.search(URL.sub("", line))
-                if m:
-                    hits.append(f"{path.relative_to(PLUGIN_DIR)}:{n}: {m.group(0)}")
+                if path.name == "plugin.json" and '"icon"' in line:
+                    continue  # the portal requires .claude-plugin/icon.png
+                text = URL.sub("", line)
+                for m in (FLAGGED_TERMS.search(text), RISKY_CODE_SPAN.search(text)):
+                    if m:
+                        hits.append(f"{path.relative_to(PLUGIN_DIR)}:{n}: {m.group(0)}")
         self.assertEqual(hits, [], "terms the directory check flags; the setup line belongs in the root README only")
 
     def test_no_hidden_or_bidi_characters(self):

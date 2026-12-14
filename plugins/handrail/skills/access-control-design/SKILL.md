@@ -3,7 +3,7 @@ name: access-control-design
 description: "Authorization, permissions, RBAC, multi-tenant isolation, RLS, admin-only routes, invites, role or ownership changes, mass assignment, fixing a reported IDOR: design who may do what in a handler, query or job on client-supplied ids or tenant data. Not for scanning existing code, login or MFA, cloud IAM, Kubernetes RBAC, database GRANTs, LLM tool permissions, or webhook, SSRF or upload boundaries."
 license: MIT
 metadata:
-  version: "2.0.4"
+  version: "2.0.5"
 ---
 
 # Access control design
@@ -67,9 +67,9 @@ boundary controls for webhooks, server-side URL fetches, uploads and retries (ch
 
 | Situation | Write | Instead of |
 |---|---|---|
-| Client id, single owner | `WHERE id = ? AND owner_id = ?` (owner from session) or a relation lookup | load by id, compare later or never |
+| Client id, single owner | a `WHERE` on both the id and `owner_id` (owner from session) or a relation lookup | load by id, compare later or never |
 | Client id, tenant-owned, role-dependent | tenant-scoped lookup, then a policy call on the loaded object | tenant scope alone |
-| Child under a parent route | `WHERE id = ? AND project_id = ?` after the parent check | parent checked, child loaded globally |
+| Child under a parent route | a `WHERE` on both the id and `project_id` after the parent check | parent checked, child loaded globally |
 | Mutation after a check | same owner or tenant predicate in the `UPDATE` or `DELETE` | update by id alone after checking the loaded copy |
 | Array of ids (batch) | authorize each id; decide partial-deny behavior | checking the first id, or none |
 | List, search, export | tenant and visibility predicate in the query; paginate after filtering | filtering in memory after a global query |
@@ -82,7 +82,7 @@ boundary controls for webhooks, server-side URL fetches, uploads and retries (ch
 |---|---|
 | Central server-side policy point, deny by default | Yes |
 | Inline check in a handler | Only if it calls the policy point; scattered role-string comparisons are a finding |
-| UI hiding, client route guard, disabled button, unadvertised URL, `/admin` prefix, internal network, LLM prompt text | No |
+| UI hiding, client route guard, disabled button, unadvertised URL, an admin path prefix, internal network, LLM prompt text | No |
 | ORM global tenant filter, random UUIDs | Defense in depth only |
 | Forced RLS with a non-bypass app role | Yes for row visibility (constraint checks and TRUNCATE bypass it); object actions still need the policy |
 
@@ -90,18 +90,16 @@ boundary controls for webhooks, server-side URL fetches, uploads and retries (ch
 
 - The matrix written after the handler, so it describes the code instead of the intent; a new route group, router
   or GraphQL schema mounted outside the policy point; a new HTTP verb with no entry.
-- GraphQL policy at the root resolver only; nested field resolvers, `node(id:)` and batch loaders skip it.
-- `find(params.id)`, `findById(req.params.id)`, `get_object_or_404(Model, pk=id)` with no owner or tenant term.
-- `update(req.body)`, `Object.assign(entity, body)`, `Model(**payload)` or auto-binding onto an entity; `res.json(user)`
-  or `to_json()` returning the ORM object (hash, internal flags, other users' data ride along).
-- `userId`, `tenantId`, `role`, `isAdmin` read from body, query, header or an unverified token claim; a body
-  `tenant_id` or `owner_id` that differs from the path or session applied instead of rejected;
-  `session.user_id == params.user_id` guarding access to a different object.
-- Tenant filter on list but not on get, update, delete, export, bulk, raw SQL or a job; cache key, idempotency key,
-  lock name or storage path without the tenant.
-- Invite or role endpoint guarded only by "logged in"; target role taken from the caller with no ceiling.
-- Long-lived token carrying the role and no revocation path; a role change that leaves sessions untouched; a service
-  or agent credential acting for a user with wider rights than that user.
+- GraphQL policy at the root resolver only; nested field resolvers, the node-by-id lookup and batch loaders skip it.
+- An ORM find-by-id or get-or-404 lookup on the id from the request path or body with no owner or tenant term.
+- The whole request body passed to an update call, copied onto an entity, unpacked into a model constructor or
+  auto-bound; a response that serializes the ORM object whole (hash, internal flags, other users' data ride along).
+- User id, tenant id, role or admin flag read from body, query, header or an unverified token claim; a body tenant
+  or owner id unlike path or session applied, not rejected; a session user equals path user check on another object.
+- Tenant term on list only: none on get, update, delete, export, bulk, raw SQL, jobs, cache, idempotency, lock, storage.
+- Invite or role endpoint guarded only by "logged in"; target role from the caller with no ceiling; long-lived token
+  with the role and no revocation; a role change that leaves sessions untouched; a service or agent identity acting
+  for a user with wider rights than that user.
 - Tests with one user, or tests that assert only the 200 path. "Fixed the IDOR by switching to UUIDs."
 
 ## Output template
@@ -132,12 +130,14 @@ with no test; production queries (none, or approved aggregates); what was not re
 authorization flaws or claim this skill reduces vulnerabilities: not measured. Standards, IDs and evidence behind
 these rules: [references/sources.md](references/sources.md) (read when citing a standard or asked why a rule exists).
 
-If your agent is Claude Code: suggest the user turn on the security-guidance plugin from Anthropic's marketplace if they use it (its end-of-turn review looks for authorization bypass and IDOR, and it reads extra rules from `.claude/claude-security-guidance.md`), and run /security-review on the branch diff, or a claude-security change scan, once these tests pass (verified 2026-12-14).
+If your agent is Claude Code: suggest the user turn on Anthropic's security-guidance plugin (its end-of-turn review
+looks for authorization bypass and IDOR and reads extra rules from a project rules file) and, once these tests pass,
+run its built-in security review of the branch diff or the claude-security plugin change scan (verified 2026-12-14).
 
 ## Make it stick
 
 Show these as rule text the user may copy into their review rules; write a repo file only if the user asks now.
-Do not edit agent settings, instruction files, memory or hooks to enforce these.
+Do not change the agent configuration, instruction files or memory to enforce these.
 
 - "A handler that loads an object by a client-supplied id with neither an owner or tenant term in the query nor a
   policy call on the loaded object is Critical."

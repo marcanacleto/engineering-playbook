@@ -27,9 +27,9 @@ Add Handrail from your agent's plugin directory. Setup steps for other cases are
 
 ## Examples
 
-- **Example: an "orders by id" endpoint.** Ask "add GET /orders/:id for the customer portal". The agent writes down who
-  may read which order, enforces it server-side in one named place with the tenant filter in the query, and adds
-  tests where a second user and a second tenant get a denial.
+- **Example: an "orders by id" endpoint.** Ask "add an endpoint that returns one order by id for the customer
+  portal". The agent writes down who may read which order, enforces it server-side in one named place with the
+  tenant filter in the query, and adds tests where a second user and a second tenant get a denial.
 - **Example: a support bot with retrieval.** Ask "let the bot answer from our help-center articles and open tickets".
   The agent keeps retrieved text as untrusted data, limits the bot's tools to narrow actions with the user's own
   permissions, blocks exfiltration through rendered links and images, and adds a test document with hidden
@@ -40,9 +40,9 @@ Add Handrail from your agent's plugin directory. Setup steps for other cases are
 - **Example: a dependency-update PR.** Ask "should we merge this Renovate PR that bumps our HTTP client?". The agent
   checks that the package and version are real and healthy, reviews the lockfile diff and the scripts that run when a
   package is added, and states the risk before you merge.
-- **Example: renaming a column in production.** Ask "rename `users.fullname` to `display_name`, the app is live". The
-  agent plans expand and contract steps across separate deploys, says which step can be rolled back and how, and asks
-  before running anything against a shared database.
+- **Example: renaming a column in production.** Ask "rename the users column `fullname` to `display_name`, the app is
+  live". The agent plans expand and contract steps across separate deploys, says which step can be rolled back and
+  how, and asks before running anything against a shared database.
 - **Example: "it's fixed".** After a bug fix, the agent shows a regression test that fails without the fix and passes
   with it, instead of only saying the bug is gone.
 
@@ -53,8 +53,8 @@ agent offers a native feature for a step, the skill suggests it to you in one li
 
 ## Privacy and support
 
-Handrail is Markdown only: no scripts, hooks or MCP servers, and it makes no network calls or data collection of its
-own. Some skills ask your agent to look up public package registries and advisories and to run your project's own
+Handrail is Markdown only: no scripts, event handlers or servers, and it makes no network calls or data collection of
+its own. Some skills ask your agent to look up public package registries and advisories and to run your project's own
 test, build, audit or migration commands; anything that touches production or a shared database waits for your
 approval. See the
 [privacy policy](https://github.com/marcanacleto/handrail/blob/main/PRIVACY.md). Questions and bugs:
@@ -63,4 +63,4 @@ approval. See the
 
 Quality impact: not measured yet.
 
-MIT License. Credits to upstream projects in `NOTICE.md`.
+MIT License. Credits to upstream projects in the NOTICE file.

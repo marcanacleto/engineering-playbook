@@ -10,7 +10,7 @@ the task will span more than one session.
 Ambiguities, conflicts between plan and code, and small plan defects are decisions you can make. Make them, record
 each as one line, and keep going:
 
-`Ruling: <what you decided> — <why> — <what it costs if wrong>`
+A ruling line states what you decided, why, and what it costs if wrong, separated by dashes.
 
 List all rulings in the final report so the user can overturn them cheaply. A deviation from the plan without a
 ruling line is a decision the user never got to see.

@@ -44,8 +44,12 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md  política, canal de vulnerabilidade, nota
    diretório procura palavras em toda a pasta do plugin, inclusive no README e no `plugin.json`: passos de instalação,
    comandos de download e de shell, nomes de gerenciadores de pacotes, `$VARIAVEIS` e nomes de arquivos de
    configuração ou de segredos são recusados mesmo quando inofensivos (recusa de um plugin irmão em 2026-12). Cite o
-   ecossistema, não a ferramenta; a linha `/plugin install` fica só no README da raiz.
-   `test_no_terms_the_directory_check_flags` garante isso.
+   ecossistema, não a ferramenta. A recusa da 2.0.4 acrescentou nomes de hooks, nomes de arquivos de instrução de
+   agente e caminhos de configuração, opções de linha de comando e comandos com barra, endereços IP, códigos de
+   caractere, nomes com cara de código, chaves de configuração de gerenciadores, nomes de cabeçalho e de função em
+   trechos de código e links fora do formato `[texto](destino)`. Descreva controles em palavras; SQL em trecho de
+   código pode. A linha `/plugin install` fica só no README da raiz. `test_no_terms_the_directory_check_flags`
+   garante isso.
 4. **As skills seguem a política do diretório.**
    - Frontmatter só com `name`, `description`, `license` e `metadata`.
    - Descrição com no máximo 400 caracteres e uma cláusula "Not for".
@@ -73,6 +77,8 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md  política, canal de vulnerabilidade, nota
 - 2.0.3 (2026-12-14): texto do plugin sem as palavras que a verificação do diretório barra.
 - 2.0.4 (2026-12-14): correções da validação do portal (licenças no NOTICE, ícone em `.claude-plugin/`, descrições
   entre aspas).
+- 2.0.5 (2026-12-14): segunda passada para a verificação do diretório (identificadores, arquivos de agente,
+  hooks, opções).
 - Avisar a Anthropic de mudanças materiais depois da listagem (política 3H do diretório).
 
 ## Antes de cada commit

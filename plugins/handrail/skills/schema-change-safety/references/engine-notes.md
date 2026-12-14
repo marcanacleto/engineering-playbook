@@ -17,14 +17,15 @@ https://www.postgresql.org/docs/19/explicit-locking.html
   statement, the strictest lock of any of them applies. ACCESS EXCLUSIVE is the only mode that blocks plain SELECT.
 - Locks are held until the transaction ends, so a transaction that bundles several DDL statements keeps the strongest
   lock until commit. Keep risky DDL in short transactions of their own.
-- A waiting lock request waits indefinitely unless a deadlock is detected; set `lock_timeout` for the session. It
-  applies to each lock acquisition attempt separately. `statement_timeout` caps total statement time; a
-  `lock_timeout` equal to or above a non-zero `statement_timeout` has no effect. `transaction_timeout` ends the session
+- A waiting lock request waits indefinitely unless a deadlock is detected; set the session lock wait timeout. It
+  applies to each lock acquisition attempt separately. The statement timeout caps total statement time; a lock wait
+  timeout equal to or above a non-zero statement timeout has no effect. The transaction timeout ends the session
   for over-long transactions. The docs advise against setting these in the server config file because that affects
   every session; set them per session or per role.
 - ADD COLUMN with a non-volatile default does not rewrite the table (the value is stored in metadata). Adding a
-  column with a volatile default such as `clock_timestamp()`, a stored generated column, an identity column, or a
-  domain type that has constraints rewrites the whole table and its indexes. A virtual generated column never does.
+  column with a volatile default such as the current wall-clock time function, a stored generated column, an identity
+  column, or a domain type that has constraints rewrites the whole table and its indexes. A virtual generated column
+  never does.
 - DROP COLUMN only hides the column; it is fast and does not reclaim space immediately.
 - ALTER COLUMN TYPE normally rewrites the table and indexes. No rewrite is needed when the USING expression leaves the
   contents unchanged and the old type is binary coercible to the new one (for example text to varchar); some indexes
@@ -88,14 +89,14 @@ Source: https://www.sqlite.org/lang_altertable.html
 ## ORM generators
 
 Sources: https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/customizing-migrations (Prisma ORM 7 docs) ,
-https://api.rubyonrails.org/classes/ActiveRecord/ModelSchema/ClassMethods.html (served as the Rails 8.1.4.1 API on
+https://api.rubyonrails.org/classes/ActiveRecord/ModelSchema/ClassMethods.html (served as the Rails 8.1 API on
 2026-12-10)
 
-- Prisma Migrate (ORM 7): renaming a field generates a drop of the old column and an add of the new one by default, which
-  loses data. Generate the migration in create-only mode, edit the SQL, and use expand/contract for live renames. The
-  same page documents expand and contract for field changes.
-- Rails Active Record (8.1): add the column to `ignored_columns` and deploy that first, then drop the column, so no running
-  instance fails on a schema it cached in memory.
+- Prisma Migrate (ORM 7): renaming a field generates a drop of the old column and an add of the new one by default,
+  which loses data. Generate the migration in create-only mode, edit the SQL, and use expand/contract for live renames.
+  The same page documents expand and contract for field changes.
+- Rails Active Record (8.1): add the column to the model's ignored-columns list and deploy that first, then drop the
+  column, so no running instance fails on a schema it cached in memory.
 
 ## Not verified
 
@@ -106,7 +107,8 @@ https://api.rubyonrails.org/classes/ActiveRecord/ModelSchema/ClassMethods.html (
 - The PostgreSQL release in which each note above first applied (for example metadata-only constant defaults, NOT
   VALID for not-null constraints). Only the version 19 docs were read.
 - RENAME COLUMN lock level in PostgreSQL is inferred from the ACCESS EXCLUSIVE default, not stated for that form.
-- MySQL `lock_wait_timeout` as the control for metadata lock waits during online DDL: not named on the pages read.
+- The MySQL lock wait timeout setting as the control for metadata lock waits during online DDL: not named on the
+  pages read.
 - MySQL versions other than 8.4, MariaDB, and external online schema change tools.
 - SQL Server ONLINE index operations and edition requirements, metadata-only NOT NULL column with default.
 - Oracle, Firebird, CockroachDB, Spanner and other engines: no notes; read their docs for the stated version.

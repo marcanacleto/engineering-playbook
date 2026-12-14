@@ -45,7 +45,7 @@ In practice:
 
 - A job, service or AI agent acting for a user carries that user's identity and tenant, and the downstream policy
   point evaluates the user, not the caller's service account.
-- When a service credential is unavoidable, the service applies the user's policy before every call and records both
+- When a service identity is unavoidable, the service applies the user's policy before every call and records both
   identities in the audit event.
 - An LLM tool call that reads or changes data goes through the same policy point as the equivalent HTTP request, with
   the end user's identity. Model output naming an id or tenant is a selector to be checked, like any client input.

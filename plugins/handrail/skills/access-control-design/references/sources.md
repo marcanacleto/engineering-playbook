@@ -45,11 +45,10 @@ CWE-863 17, CWE-284 19 and CWE-639 24; CWE-915 is not listed. MITRE discourages 
 
 - The security-guidance plugin, in Anthropic's official marketplace, runs an end-of-turn model review of each turn's
   diff that lists authorization bypass and insecure direct object references among what it catches, plus a commit
-  and push review. It does not block writes. Its model-backed reviews also load plain-language rules from
-  `.claude/claude-security-guidance.md` (project), `.claude/claude-security-guidance.local.md` (project local) and
-  `~/.claude/claude-security-guidance.md` (user), additive only and capped at 8 KB combined.
-- /security-review reviews the branch diff against the origin default branch for risks including auth issues and
-  data exposure.
+  and push review. It does not block writes. Its model-backed reviews also load plain-language rules from a
+  project rules file, a project-local rules file and a user rules file, additive only and capped at 8 KB combined.
+- The built-in security review command reviews the branch diff against the origin default branch for risks
+  including auth issues and data exposure.
 - The claude-security plugin scans a repository or diff with independent verification; it needs a paid plan, API
   access or a third-party provider.
 
@@ -73,7 +72,7 @@ CWE-863 17, CWE-284 19 and CWE-639 24; CWE-915 is not listed. MITRE discourages 
 - SusVibes (ICML 2026): https://proceedings.mlr.press/v306/zhao26ax.html
 - security-guidance plugin: https://code.claude.com/docs/en/security-guidance
 - claude-security plugin: https://code.claude.com/docs/en/claude-security
-- Commands reference (/security-review): https://code.claude.com/docs/en/commands
+- Commands reference (built-in security review): https://code.claude.com/docs/en/commands
 
 ## Not verified
 
