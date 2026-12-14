@@ -3,7 +3,7 @@ name: llm-feature-security
 description: "Building in-app LLM, RAG, agent, tool-calling or MCP server features, chat memory, prompt injection: designs per-user retrieval and memory isolation, tool permissions in code, exact-action approval, exfiltration boundaries, injected-document tests. Not for prompt wording, model choice, coding with an AI assistant, your own agent setup, scanning code, route authorization, webhooks, SSRF or uploads."
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # LLM feature security

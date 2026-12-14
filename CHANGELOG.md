@@ -1,11 +1,19 @@
 # Changelog
 
+## 2.0.1 (2026-12-14)
+
+- The GitHub repository was renamed from `engineering-playbook` to `handrail`. Install with
+  `/plugin marketplace add marcanacleto/handrail` and `/plugin install handrail@handrail`. Old links redirect.
+- Removed the leftover 1.0.0 manifest at `.claude-plugin/plugin.json` in the repository root, which still carried the
+  old `engineering-playbook` name; the structure test now checks that location.
+- Manifest, README, privacy and security links point to the new repository URL.
+
 ## 2.0.0 (2026-12-10)
 
 Renamed from `engineering-playbook` to **Handrail** and rewritten from 40 skills to 6.
 
 - The plugin moved to `plugins/handrail/`; the marketplace is now named `handrail`. Reinstall with
-  `/plugin marketplace add marcanacleto/engineering-playbook` and `/plugin install handrail@handrail`, then remove the
+  `/plugin marketplace add marcanacleto/handrail` and `/plugin install handrail@handrail`, then remove the
   old `engineering-playbook` plugin.
 - Focus: the security and data mistakes coding agents make while writing code. The skills act at design and write
   time and complement built-in security review and scanning tools.

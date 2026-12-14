@@ -15,13 +15,13 @@ ferramentas de varredura. O [CHANGELOG.md](CHANGELOG.md) mostra para onde foi ca
 ## Instalação
 
 ```
-/plugin install handrail --marketplace marcanacleto/engineering-playbook
+/plugin install handrail --marketplace marcanacleto/handrail
 ```
 
 Em versões do Claude Code anteriores à 2.1.275, use dois passos:
 
 ```
-/plugin marketplace add marcanacleto/engineering-playbook
+/plugin marketplace add marcanacleto/handrail
 /plugin install handrail@handrail
 ```
 

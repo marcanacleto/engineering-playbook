@@ -3,7 +3,7 @@ name: schema-change-safety
 description: Schema change or migration on a live database, zero-downtime: ALTER TABLE, add, drop or rename a column, change a column type, add an index or constraint, backfill, ORM or SQL migration file. Plans expand/contract deploys and rollback per stage. Not for an outage in progress, moving data between engines, new schema design, dev-only, greenfield or maintenance-window databases, or writing queries.
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Schema change safety

@@ -12,13 +12,13 @@ problems after the fact; Handrail helps the agent avoid writing them, and sugges
 ## Install
 
 ```
-/plugin install handrail --marketplace marcanacleto/engineering-playbook
+/plugin install handrail --marketplace marcanacleto/handrail
 ```
 
 On Claude Code versions before 2.1.275, use two steps:
 
 ```
-/plugin marketplace add marcanacleto/engineering-playbook
+/plugin marketplace add marcanacleto/handrail
 /plugin install handrail@handrail
 ```
 
@@ -62,9 +62,9 @@ agent offers a native feature for a step, the skill suggests it to you in one li
 ## Privacy and support
 
 Handrail is Markdown only: no scripts, hooks, MCP servers, network calls or data collection. See the
-[privacy policy](https://github.com/marcanacleto/engineering-playbook/blob/main/PRIVACY.md). Questions and bugs:
-[GitHub issues](https://github.com/marcanacleto/engineering-playbook/issues). Security reports:
-[SECURITY.md](https://github.com/marcanacleto/engineering-playbook/blob/main/SECURITY.md).
+[privacy policy](https://github.com/marcanacleto/handrail/blob/main/PRIVACY.md). Questions and bugs:
+[GitHub issues](https://github.com/marcanacleto/handrail/issues). Security reports:
+[SECURITY.md](https://github.com/marcanacleto/handrail/blob/main/SECURITY.md).
 
 Quality impact: not measured yet.
 
