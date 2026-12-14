@@ -2,7 +2,7 @@
   "name": "handrail",
   "displayName": "Handrail",
   "icon": "./.claude-plugin/icon.png",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "description": "Guardrails for the security and data mistakes AI coding agents make while writing code: authorization and tenant isolation, LLM and agent features, external trust boundaries, dependency intake, live schema changes, and evidence that work is done.",
   "author": {
     "name": "marcanacleto",

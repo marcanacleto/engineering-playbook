@@ -44,8 +44,11 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md  policy, vulnerability channel, release no
    files named `CLAUDE.md`/`AGENTS.md`, or text telling anyone to install code. The directory's automated check matches
    words anywhere in the plugin folder, README and `plugin.json` included: setup steps, download and shell commands,
    package manager names, `$VARIABLES` and names of config or secret files are rejected, even when harmless (a
-   2026-12 rejection of a sibling plugin). Name ecosystems, not tools; keep the `/plugin install` line in the root
-   README only. `test_no_terms_the_directory_check_flags` enforces this.
+   2026-12 rejection of a sibling plugin). The 2.0.4 rejection added hook names, agent instruction file names and
+   config paths, CLI options and slash commands, IP addresses, character codes, code-like names, package-manager
+   setting keys, header and function names in code spans, and links that are not plain `[text](target)`. Name
+   ecosystems and controls in words, not tools or identifiers; SQL in code spans is fine. Keep the `/plugin install`
+   line in the root README only. `test_no_terms_the_directory_check_flags` enforces this.
 4. **Skills stay policy-compliant:** frontmatter only `name`, `description`, `license`, `metadata`; description at most
    400 characters with a "Not for" clause; `SKILL.md` at most 150 lines; no coercive or always-on triggers, no chaining
    other skills as required; the agent never edits settings, CLAUDE.md, memory or hooks on its own; production writes,
@@ -68,6 +71,7 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md  policy, vulnerability channel, release no
 - 2.0.3 (2026-12-14): plugin text cleared of the words the directory check flags.
 - 2.0.4 (2026-12-14): portal validation fixes (upstream licenses in NOTICE, icon in `.claude-plugin/`, quoted
   descriptions).
+- 2.0.5 (2026-12-14): second pass for the directory policy check (identifiers, agent files, hooks, options).
 - Tell Anthropic about material changes after listing (directory policy 3H).
 
 ## Before every commit

@@ -9,7 +9,7 @@ environment variable or config value that changes security behavior, or touches 
 
 | Question | Choose | Red flag in the diff |
 |---|---|---|
-| Where does it live? | A secrets manager or the platform's secret store, scoped to the one workload and environment that needs it | Literal value in source, config, test fixture, an environment file committed, `ENV`/`ARG` in an image, client build output |
+| Where does it live? | A secrets manager or the platform's secret store, scoped to the one workload and environment that needs it | Literal value in source, config, test fixture, an environment file committed, an environment or build-time variable instruction in an image, client build output |
 | How does it reach the process? | Injected at deploy or run time; file mount or direct fetch from the store preferred; environment variables only as a fallback, knowing they reach child processes, crash dumps, diagnostic logs and process listings | Secret passed on a command line or baked into a build artifact |
 | What if it is missing? | Fail at startup with a message naming the variable, never its value | Fallback to an example value, a development default, or skipping the check that uses it |
 | Who can read it? | Least privilege per workload and per operation; separate values per environment; restricted or scoped provider keys | One shared admin key across services and environments |
@@ -28,8 +28,8 @@ table covers defaults they cannot infer from the code.
 | Setting | Safe default to write | Red flag |
 |---|---|---|
 | Feature flags guarding a security control | Default to the protected state when the flag service is unreachable | Default to "control off" on lookup failure |
-| Signature, auth or rate-limit toggles | No switch to disable in production builds | An env var that turns verification off |
-| Example or sample config | Placeholders that cannot work (`<set me>`) | Real-looking keys that the app accepts |
+| Signature, auth or rate-limit toggles | No switch to disable in production builds | A setting that turns verification off |
+| Example or sample config | Placeholder values that cannot work | Real-looking keys that the app accepts |
 
 ## Generated secrets
 

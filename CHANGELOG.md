@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.5 (2026-12-14)
+
+Second pass for the directory's automated policy check, which rejected 2.0.4.
+
+- Skills describe controls in words instead of naming package-manager setting keys, header and function names,
+  agent instruction files and config paths, hook events, command-line options and slash commands, IP addresses or
+  character codes. SQL examples stay. Each rewrite was checked for lost requirements, thresholds and sources.
+- The native-feature lines name the built-in security review and other plugins in words, without command syntax.
+- The structure test covers these categories and rejects code spans that hold identifiers.
+
 ## 2.0.4 (2026-12-14)
 
 Fixes from the directory portal's validation.

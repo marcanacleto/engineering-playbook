@@ -3,7 +3,7 @@ name: dependency-intake
 description: "Third-party dependency and supply-chain decisions: add, upgrade or remove a package, CI action or container image; Dependabot or Renovate PRs; lockfile diffs; audit or CVE findings; a compromised package. Verifies the package is real, healthy, licensed and fit, gates lifecycle scripts, triages by reachability. Not for scanning your own code, releasing your own package, or running a live outage."
 license: MIT
 metadata:
-  version: "2.0.4"
+  version: "2.0.5"
 ---
 
 # Dependency intake
@@ -104,7 +104,7 @@ rotation, rebuild from a known-good lockfile.
 - Lockfile regenerated on every build, or two lockfiles from different managers at one dependency boundary.
 - CI actions or base images referenced by a mutable tag: the tag can be repointed after review.
 - Git-URL or tarball dependencies skip registry signatures and need their own allow-list entries (the JavaScript
-  `allow-git` setting, or URL keys in `allowBuilds`).
+  git-dependency setting, or URL or path entries in the build-script allow-list).
 - Dev dependencies treated as harmless: they run on developer laptops and CI runners that hold secrets and tokens.
 
 ## Output template (PR description or decision note)
@@ -129,15 +129,15 @@ the audit command and its findings with the reachability verdict and the method 
 the checker and its output), the frozen-lockfile restore result with scripts policy in force, and the test suite
 result before and after. Anything not checked is listed as "not checked".
 
-If your agent is Claude Code: suggest the user run /security-review on the same diff, and /code-review once the
-REVIEW.md rules below are merged to the default branch (root REVIEW.md needs v2.1.333 or later) (verified 2026-12-10).
+If your agent is Claude Code: suggest the user run its built-in security review on the same diff, and its built-in
+code review once the review rules below reach the default branch (root rules file: 2.1.333+) (verified 2026-12-14).
 
 ## Make it stick
 
-Show these to the user as text they may adopt; write a repo file only if they ask for it now. Do not edit
-agent settings, instruction files, memory or hooks to enforce these.
+Show these to the user as text they may adopt; write a repo file only if they ask for it now. Do not change
+the agent configuration, instruction files or memory to enforce these.
 
-- REVIEW.md rules:
+- Team review rules file:
   - "A lockfile change with a new registry host, git or tarball source, or an integrity change without a version
     change is Important."
   - "A new dependency without a decision note (need, license, owner) is Important."
@@ -146,5 +146,5 @@ agent settings, instruction files, memory or hooks to enforce these.
     workflow dependency lockfile) is Important."
 - Session goal condition: "every audit finding in this PR has a reachability verdict and either a fix or an exception
   with owner and expiry".
-- Stop hook idea (described, not provided): a check that refuses to end the turn while the lockfile is modified but
-  the PR text lacks the dependency decision block.
+- End-of-turn check idea (described, not provided): a check that refuses to end the turn while the lockfile is
+  modified but the PR text lacks the dependency decision block.

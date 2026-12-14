@@ -7,15 +7,14 @@ consumes events that a provider may redeliver.
 
 ## Design checklist
 
-1. **Key from the intent, not the attempt.** Stable across retries of one intent, different across intents. Good: a
-   key the client generates once and reuses on retry; `charge:v1:<order id>` from an immutable id; the provider's
-   event or delivery id for consumers. Bad: a random id per attempt (every retry is a new effect); `<user>:<amount>`
-   (two legitimate equal charges collapse); id plus timestamp (same as random). The key comes from the client or the
-   initiating event, never from the layer that retries.
-   Store and look up the key together with the authenticated account or tenant id, so a key never matches across
-   callers; otherwise a second caller sending the same key and payload gets the first caller's stored response
-   (tenant scoping in general: access-control-design, if available).
-2. **Claim atomically.** Insert the key with state `in_progress` and a request fingerprint under a unique constraint;
+1. **Key from the intent, not the attempt.** Stable across retries of one intent, different across intents. Good: a key
+   the client generates once and reuses on retry; a versioned charge key built from the immutable order id; the
+   provider's event or delivery id for consumers. Bad: a random id per attempt (every retry is a new effect); user plus
+   amount (two legitimate equal charges collapse); id plus timestamp (same as random). The key comes from the client or
+   the initiating event, never from the layer that retries. Store and look up the key together with the authenticated
+   account or tenant id, so a key never matches across callers; otherwise a second caller sending the same key and
+   payload gets the first caller's stored response (tenant scoping in general: access-control-design, if available).
+2. **Claim atomically.** Insert the key with an in-progress state and a request fingerprint under a unique constraint;
    the constraint picks the winner. A "check if seen, then act" sequence lets two concurrent retries both act.
 3. **Same key, different payload fails loudly.** Compare the stored fingerprint; reject the mismatch instead of
    replaying the old response.
@@ -26,12 +25,12 @@ consumes events that a provider may redeliver.
    crash between call and response leaves evidence for a reconciler instead of a silent retry.
 6. **Pass the key downstream** when the provider supports one, so the provider deduplicates too.
 7. **Retention from the longest redelivery path**, not from storage cost: provider automatic retries, manual
-   resends, backlog replays from an events API, dead-letter replays, dispute windows. A 24-hour key behind a 7-day dead-letter queue is a duplicate
-   waiting to happen.
+   resends, backlog replays from an events API, dead-letter replays, dispute windows. A 24-hour key behind a 7-day
+   dead-letter queue is a duplicate waiting to happen.
 8. **Consumers are idempotent too.** At-least-once delivery means every queue or webhook consumer dedupes on the event
    id, inside the same transaction as its effect. When a provider can emit two distinct events for one change, object
    id plus event type dedupes only event types that happen once per object (paid, created, deleted). For repeatable
-   types such as `*.updated`, dedupe on the event id only and re-fetch the object's current state, or compare its
+   types such as update events, dedupe on the event id only and re-fetch the object's current state, or compare its
    version or timestamp, before acting.
 9. **Shared store.** The dedupe table or key store is shared by every instance and worker; an in-process set is not.
 
@@ -51,7 +50,7 @@ consumes events that a provider may redeliver.
 - "two concurrent requests with one key produce one effect"
 - "same key with different payload is rejected"
 - "the same key from two accounts gives two independent effects and never replays the other account's response"
-- "two distinct `*.updated` events for one object are both applied"
+- "two distinct update events for one object are both applied"
 - "retry after timeout does not duplicate the effect" (simulate the provider applying the effect, then timing out)
 - "redelivered event after the longest retry window is still deduplicated" (proves the retention choice)
 
@@ -66,9 +65,9 @@ consumes events that a provider may redeliver.
   hours); an event can be resent manually from the Dashboard for up to 15 days after it was created; the Retrieve and
   List Events APIs return full events from the past 30 days, which teams use to reprocess a backlog. Size key
   retention to the longest of these paths you use. Stripe says endpoints can receive the same event more than once
-  and that two separate Event objects can be generated for one change (it suggests deduping on the object id in
-  `data.object` plus the event type; see checklist item 8 for when that is safe).
-- The Standard Webhooks specification keeps `webhook-id` stable across retries and suggests it as the idempotency
+  and that two separate Event objects can be generated for one change (it suggests deduping on the id of the
+  object the event carries plus the event type; see checklist item 8 for when that is safe).
+- The Standard Webhooks specification keeps the message id stable across retries and suggests it as the idempotency
   key; its example retry schedule spans about three days, while its example dedupe store keeps ids for about five
   minutes. Size the store to the retry window, not to that example.
 

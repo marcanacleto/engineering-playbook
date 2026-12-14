@@ -37,9 +37,9 @@ developer machines, signing keys. Lifecycle-script code runs with the permission
 the package.
 
 On GitHub Actions, a job can reach repository secrets, organization secrets whose access policy includes the
-repository, and the secrets of any environment the job uses. Secrets other than `GITHUB_TOKEN` are not passed to
-workflows triggered from forks, and are not available to workflows triggered by Dependabot events, so those runs
-narrow the list. https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions
+repository, and the secrets of any environment the job uses. Secrets other than the automatic per-job repository
+token are not passed to workflows triggered from forks, and are not available to workflows triggered by Dependabot
+events, so those runs narrow the list. https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions
 
 Production checks only with the user's approval and returning aggregates (which hosts run which digest, counts of
 outbound connections to a reported indicator), never records or secret values.

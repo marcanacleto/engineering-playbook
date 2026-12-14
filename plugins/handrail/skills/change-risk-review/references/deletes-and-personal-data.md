@@ -12,8 +12,8 @@ Before the operation runs, all three hold, checked after resolving symlinks:
 
 | Check | How | Red flag |
 |---|---|---|
-| Under an allowlisted root | Canonicalize, then compare path components (not string prefixes) against a fixed root from code or validated config | `startswith(root)` on raw strings (`/data/app-old` passes for `/data/app`) |
-| At least one level below the root | Refuse a target equal to the root or any ancestor of it | Empty variable turning `root + "/" + name` into `root/` |
+| Under an allowlisted root | Canonicalize, then compare path components (not string prefixes) against a fixed root from code or validated config | A string-prefix check on raw paths (a sibling folder named like the root plus a suffix passes) |
+| At least one level below the root | Refuse a target equal to the root or any ancestor of it | An empty name turning the joined target into the root itself |
 | Ownership evidence read first | The expected owner comes from authenticated state (database row, job record), read before the operation and before any teardown that removes that evidence | A marker file inside the tree as proof (anything that can write there can write the marker) |
 
 On refusal, log the rejected target and stop. Falling back to a broader default path is the failure these checks

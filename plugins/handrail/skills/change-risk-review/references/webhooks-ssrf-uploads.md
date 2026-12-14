@@ -13,7 +13,7 @@ Sources. Not verified.
 | Decision | Choose | Avoid |
 |---|---|---|
 | Who sent it | Verify with the provider's SDK verifier, or recompute the HMAC over the provider's documented signed content (the raw body bytes, plus the message id and timestamp where the scheme signs them), before any parsing | Verifying a re-serialized JSON object; IP allowlist as the only check |
-| Comparison | Constant-time compare (`hmac.compare_digest`, `crypto.timingSafeEqual`, `secure_compare`) | `==` on signature strings |
+| Comparison | The language's constant-time comparison function | Plain equality on signature strings |
 | Replay | If the provider signs a timestamp, reject outside a short window; always dedupe on the delivery or event id | Treating a valid signature as proof the event is new |
 | Secret missing or empty at runtime | Reject every request and fail the health check | "Skip verification in this environment" branches |
 | Rotation | Accept any one of several valid signatures during the overlap window | Hard cut-over that drops in-flight deliveries |
@@ -22,20 +22,20 @@ Sources. Not verified.
 | Framework | Mount the raw-body reader on the webhook route before any JSON middleware; exempt only that route from CSRF | Disabling CSRF or auth globally to make the webhook work |
 
 Provider facts checked on the verification date:
-- GitHub signs with HMAC-SHA256 in `X-Hub-Signature-256` (value prefixed `sha256=`), computed from the secret and the
-  payload; its docs say to compare in constant time and not to hard-code or commit the secret. The validation page
-  describes no signed timestamp. GitHub's best-practices page says to use `X-GitHub-Delivery` to make each delivery
-  unique, that a redelivery you request keeps the same `X-GitHub-Delivery` value, and to respond 2xx within 10
+- GitHub signs with HMAC-SHA256 in its signature header (value prefixed with the algorithm name), computed from the
+  secret and the payload; its docs say to compare in constant time and not to hard-code or commit the secret. The
+  validation page describes no signed timestamp. GitHub's best-practices page says to use the delivery id header to
+  make each delivery unique, that a redelivery you request keeps the same delivery id, and to respond 2xx within 10
   seconds; it describes redelivery as something you request, not an automatic retry.
-- Stripe verifies the `Stripe-Signature` header against the raw body (frameworks that re-serialize the body break
+- Stripe verifies its signature header against the raw body (frameworks that re-serialize the body break
   verification), retries undelivered events for up to three days in live mode (sandbox: three tries over a few
-  hours), allows a manual resend for up to 15 days after the event was created, can deliver the same event more than once and can
-  emit two separate Event objects for one change; a rolled signing secret can stay valid for up to 7 days, with one
-  signature per active secret. It says snapshot payloads can be stale and to fetch the latest object before critical
-  actions.
-- The Standard Webhooks specification signs message id, timestamp and body together, keeps `webhook-id` stable across
-  retries, asks consumers to check the timestamp window, sends multiple signatures during key rotation, and gives an
-  example retry schedule spanning about three days.
+  hours), allows a manual resend for up to 15 days after the event was created, can deliver the same event more than
+  once and can emit two separate Event objects for one change; a rolled signing secret can stay valid for up to 7
+  days, with one signature per active secret. It says snapshot payloads can be stale and to fetch the latest object
+  before critical actions.
+- The Standard Webhooks specification signs message id, timestamp and body together, keeps the message id stable
+  across retries, asks consumers to check the timestamp window, sends multiple signatures during key rotation, and
+  gives an example retry schedule spanning about three days.
 
 ## 2. Server-side fetches (SSRF)
 
@@ -52,11 +52,11 @@ Deny-lists are a fallback, not a design: OWASP calls them bypass-prone. Parse ad
 not hand-roll regexes over address strings.
 
 AWS facts: IMDSv2 requires a session token obtained with a PUT; with token use set to required, requests without a
-valid token get 401; PUT requests with an `X-Forwarded-For` header are rejected. The PUT response hop limit is 1 by
-default, but an AMI with `ImdsSupport` set to `v2.0` sets it to 2, and launch parameters and account-level defaults
-take precedence over the AMI; check the instance's effective `HttpPutResponseHopLimit`, since a limit of 2 lets
-containers on the host reach the metadata service. Metadata IPv4 address 169.254.169.254, IPv6 `fd00:ec2::254` on
-supported instances.
+valid token get 401; PUT requests carrying a forwarded-for proxy header are rejected. The PUT response hop limit is 1
+by default, but an AMI flagged as supporting only the token-based version sets it to 2, and launch parameters and
+account-level defaults take precedence over the AMI; check the instance's effective PUT response hop limit, since a
+limit of 2 lets containers on the host reach the metadata service. The metadata service has a fixed link-local IPv4
+address and an IPv6 address on supported instances.
 
 ## 3. Uploads and archives
 

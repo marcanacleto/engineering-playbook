@@ -11,12 +11,12 @@ to a model choosing the call.
 
 | Feature needs | Expose | Instead of |
 |---|---|---|
-| Look up the user's orders | `get_my_orders(status, limit)` on a read-only role | `execute_sql(query)` |
-| Change one field | `update_ticket_priority(ticket_id, priority)` with an enum | `update_record(table, id, json)` |
-| Fetch a known partner resource | `get_shipment(tracking_no)` against one host | `http_request(url, method, body)` |
+| Look up the user's orders | a list-my-orders tool with status and limit, on a read-only role | a run-any-SQL tool |
+| Change one field | a set-ticket-priority tool taking a ticket id and an enum | a generic update-any-record tool |
+| Fetch a known partner resource | a get-shipment tool taking a tracking number, against one host | a generic HTTP request tool |
 | Run analysis code | sandboxed interpreter, no network, no secrets, time and memory caps | shell on the app host |
-| Draft a message | `draft_email(to_contact_id, body)`; sending is a separate approved step | `send_email(to, body)` to any address |
-| File access | `read_attachment(attachment_id)` resolved through the policy point | `read_file(path)` |
+| Draft a message | a draft-email tool addressed by contact id; sending is a separate approved step | a send-email tool to any address |
+| File access | a read-attachment tool taking an attachment id resolved through the policy point | a read-any-file-path tool |
 
 Expose only the tools this feature needs, and only the functions inside each tool that it uses (LLM06:2025, ASI02).
 Agentic behavior where it is not needed widens the attack surface without adding value (the agentic list's
@@ -29,7 +29,7 @@ least-agency principle).
 | Whose authority | the end user's: a token scoped to this feature's operations, short-lived, bound to the session (ASI03) | one service or admin key for every user |
 | Downstream check | the downstream system authorizes the user on every call (complete mediation); the model's decision is never the check (LLM06:2025) | "the agent only calls this for admins" |
 | Token audience | tokens issued for the server that receives them; no passthrough of a user's token to an API it was not issued for (MCP 2026-07-28) | forwarding the inbound bearer token downstream |
-| Scopes | minimal initial scopes, step-up when a privileged tool is first used; no wildcard scopes | `*`, `admin`, every scope requested up front |
+| Scopes | minimal initial scopes, step-up when a privileged tool is first used; no wildcard scopes | wildcard or admin scopes, every scope requested up front |
 | State across calls | handles bound server-side to the user id from the verified token; possession of a handle is not authentication | cart or workflow id accepted from any caller |
 | Model access to secrets | none; the application attaches keys and tokens outside the model | API keys in prompts or tool descriptions |
 
@@ -47,7 +47,7 @@ sheet: validate tool arguments and enforce the caller's permissions outside the 
    privilege change after reading third-party content (ASI02); requiring approval for such a chain, or blocking it,
    is a derived rule.
 5. Consequential action: an approval record exists for exactly these arguments (section 4).
-6. Execute with the user's credential; the downstream system re-checks authorization at execution time.
+6. Execute with the user's own token; the downstream system re-checks authorization at execution time.
 7. Log tool, arguments (redacted), user, approval id and result to an append-only log; timeouts on every call.
 
 ## 4. Human approval of the exact action
@@ -77,16 +77,17 @@ Design decisions for this feature, against the spec's Tools security considerati
 - An MCP server you write runs the same policy gate as section 3 and rate-limits per user, so the server is not a
   second, weaker path to the same data.
 - The client or host you build shows the code-produced arguments (not the model's summary) before each call that
-  leaves the tenant, validates structured results against `outputSchema` before the model sees them, times out
-  calls and writes to the section 3 log.
+  leaves the tenant, validates structured results against the tool's declared output schema before the model sees
+  them, times out calls and writes to the section 3 log.
 - Consent: the spec's key principles ask hosts to obtain explicit user consent before invoking any tool, and the
   Tools page asks for a human able to deny invocations. Per-call approval from section 4 can sit on top of a
   one-time, per-tool consent; "none" in that table means no per-call prompt, not no consent.
 - The spec requires clients to treat tool annotations as untrusted unless the server is trusted, and its overview
   extends this to descriptions of tool behavior. When aggregating servers, prefix tool names with a server
-  identifier that you assign; the spec says `serverInfo.name` is not guaranteed unique and should not be relied on.
-- Do not mark passwords, keys, tokens or personal data with `x-mcp-header`; header values are visible to
-  intermediaries.
+  identifier that you assign; the spec says the server's self-reported name is not guaranteed unique and should
+  not be relied on.
+- Do not mark passwords, keys, tokens or personal data as tool parameters the spec mirrors into request headers;
+  header values are visible to intermediaries.
 - MCP is stateless in this revision; state handle hijacking applies (section 2). Servers and clients on 2025-11-25
   or earlier follow that revision's Session Hijacking guidance, which the 2026-07-28 Security Best Practices page
   links to.

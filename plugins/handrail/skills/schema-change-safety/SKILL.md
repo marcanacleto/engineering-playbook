@@ -3,7 +3,7 @@ name: schema-change-safety
 description: "Schema change or migration on a live database, zero-downtime: ALTER TABLE, add, drop or rename a column, change a column type, add an index or constraint, backfill, ORM or SQL migration file. Plans expand/contract deploys and rollback per stage. Not for an outage in progress, moving data between engines, new schema design, dev-only, greenfield or maintenance-window databases, or writing queries."
 license: MIT
 metadata:
-  version: "2.0.4"
+  version: "2.0.5"
 ---
 
 # Schema change safety
@@ -112,16 +112,16 @@ when it recreates an empty column; state that instead of shipping one.
 ## Output template
 
 ```
-Change: <what and why>   Engine/version: <...>   Table size: <rows, GB, or unknown>
-Readers/writers found: <list>   Unknown consumers asked about: <yes/no>   Target database checked: <which>
+Change: (what and why)   Engine/version: (fill in)   Table size: (rows, GB, or unknown)
+Readers/writers found: (list)   Unknown consumers asked about: (yes/no)   Target database checked: (which)
 
 | # | Deploy | Schema state | App version | Statements (lock, rewrite?) | Reversible | Rollback | Verify query | Expected |
 |---|--------|--------------|-------------|-----------------------------|------------|----------|--------------|----------|
 
-Session timeouts: lock <ms>, statement <ms>
-Backfill: batch size <n>, key <col>, throttle <rule>, resume <how>, validation <checks>
-Stop point: step <#> is one-way. Needs: tested restore, approval, consumer check.
-Open questions: <...>
+Session timeouts: lock (ms), statement (ms)
+Backfill: batch size (n), key (col), throttle (rule), resume (how), validation (checks)
+Stop point: step (number) is one-way. Needs: tested restore, approval, consumer check.
+Open questions: (fill in)
 ```
 
 ## Evidence
@@ -130,12 +130,13 @@ Report, per step that was actually run: the statement, the database it ran on (l
 output, the measured duration and the lock behavior observed. Say "not run" for anything only planned. Plan changes
 and claims about lock levels cite the engine documentation for the stated version.
 
-If your agent is Claude Code: suggest the user approve the deploy plan in plan mode and run /code-review on the migration diff with the Make-it-stick rules in a root REVIEW.md (verified 2026-12-10).
+If your agent is Claude Code: suggest the user approve the deploy plan in plan mode and run its built-in code review
+on the migration diff, with the Make-it-stick rules in the team review rules file (verified 2026-12-10).
 
 ## Make it stick
 
 Offer the user these rules to put in their own review rules file or a goal condition. Write a file only if the user
-asks for it at that moment. Do not edit agent settings, instruction files, memory or hooks to enforce these.
+asks for it at that moment. Do not change the agent configuration, instruction files or memory to enforce these.
 
 - A migration that drops or renames a column in the same deploy that stops using it is Critical.
 - A backfill inside the DDL migration, or without batching and resume, is Critical.
@@ -144,5 +145,5 @@ asks for it at that moment. Do not edit agent settings, instruction files, memor
 - An edit to a migration file that was already applied to a shared database is Critical; add a new migration instead.
 - Goal condition idea: "the migration plan table has a verify query and rollback for every row, and the contract
   step is marked one-way."
-- Stop hook idea (described, not provided): flag a turn that added a migration file containing DROP or a type change
-  without a plan table in the conversation. Keeping DROP in a separate PR is a CI rule, not a hook.
+- End-of-turn check idea (described, not provided): flag a turn that added a migration file containing DROP or a
+  type change without a plan table in the conversation. Keeping DROP in a separate PR is a CI rule, not an automation.
