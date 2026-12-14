@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.4 (2026-12-14)
+
+Fixes from the directory portal's validation.
+
+- Upstream license texts moved from `LICENSE.superpowers` and `LICENSE.agent-skills` into `NOTICE.md`; the directory
+  accepts only known file types.
+- The listing icon is back at `.claude-plugin/icon.png`, where the directory looks for it, and `plugin.json` points there.
+- Every skill description is quoted in its frontmatter, so a ": " inside it is not misread.
+
 ## 2.0.3 (2026-12-14)
 
 Text changes for the plugin directory's automated policy check, which matches words anywhere in the plugin folder.

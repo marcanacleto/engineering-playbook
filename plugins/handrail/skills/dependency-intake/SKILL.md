@@ -3,7 +3,7 @@ name: dependency-intake
 description: "Third-party dependency and supply-chain decisions: add, upgrade or remove a package, CI action or container image; Dependabot or Renovate PRs; lockfile diffs; audit or CVE findings; a compromised package. Verifies the package is real, healthy, licensed and fit, gates lifecycle scripts, triages by reachability. Not for scanning your own code, releasing your own package, or running a live outage."
 license: MIT
 metadata:
-  version: "2.0.3"
+  version: "2.0.4"
 ---
 
 # Dependency intake

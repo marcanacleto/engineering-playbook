@@ -24,9 +24,9 @@ this scope live in `reference/audit/` (git-ignored, local only).
 ```
 .claude-plugin/marketplace.json        marketplace; source "./plugins/handrail"
 plugins/handrail/                      THE PLUGIN: the only folder the directory reviews
-  .claude-plugin/plugin.json           manifest (listing fields, "icon": "./icon.png")
-  icon.png                             listing icon (fixed after first submission)
-  README.md, LICENSE*, NOTICE.md       listing README, licenses and upstream attribution
+  .claude-plugin/plugin.json           manifest (listing fields, "icon": "./.claude-plugin/icon.png")
+  .claude-plugin/icon.png              listing icon, where the directory looks (fixed after first submission)
+  README.md, LICENSE, NOTICE.md        listing README, license, upstream attribution and upstream license texts
   skills/<name>/SKILL.md               one folder per skill
   skills/<name>/references/*.md        dated, sourced facts, one level deep
 tests/                                 structure tests (CI)
@@ -39,7 +39,8 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md  policy, vulnerability channel, release no
 1. **No attribution to Claude or Anthropic** in commits, PRs, tags, releases or published files. Before any push, check
    `git log --format=%B origin/main..HEAD`.
 2. **No push or merge to `main` without the maintainer's explicit approval.** Work on a branch.
-3. **The plugin folder holds only `.md`, `.json`, `.png` and `LICENSE*`**: no scripts, hooks, MCP servers, `#!` lines,
+3. **The plugin folder holds only `.md`, `.json`, `.png` and one `LICENSE`** (the directory rejects unknown
+   extensions such as `LICENSE.upstream`; upstream license texts live in `NOTICE.md`): no scripts, hooks, MCP servers, `#!` lines,
    files named `CLAUDE.md`/`AGENTS.md`, or text telling anyone to install code. The directory's automated check matches
    words anywhere in the plugin folder, README and `plugin.json` included: setup steps, download and shell commands,
    package manager names, `$VARIABLES` and names of config or secret files are rejected, even when harmless (a
@@ -65,6 +66,8 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md  policy, vulnerability channel, release no
 - 2.0.1 (2026-12-14): repository renamed to `marcanacleto/handrail`, leftover 1.0.0 root manifest removed.
 - 2.0.2 (2026-12-14): directory-readiness fixes (icon declared, privacy wording, narrower `evidence-for-done`).
 - 2.0.3 (2026-12-14): plugin text cleared of the words the directory check flags.
+- 2.0.4 (2026-12-14): portal validation fixes (upstream licenses in NOTICE, icon in `.claude-plugin/`, quoted
+  descriptions).
 - Tell Anthropic about material changes after listing (directory policy 3H).
 
 ## Before every commit
