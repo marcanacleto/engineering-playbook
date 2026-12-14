@@ -10,12 +10,14 @@ data in it (`tests/test_plugin_structure.py` scans for common patterns).
 
 ## Scope
 
-Six skills for engineering changes that are expensive or irreversible to get wrong: `schema-change-safety`,
-`dependency-intake`, `release-and-rollout`, `incident-command`, `change-risk-review`, `evidence-for-done`. The pack does
-not teach the general development loop (planning, review, simplification, worktrees, parallel agents): Claude Code
-ships those natively, and the directory already lists packs for them. A new skill must pass the same bar: costly
-mistakes, not covered natively, not a duplicate of a listed plugin. The 2026-12-09 audit that set this scope lives in
-`reference/audit/` (git-ignored, local only).
+Six skills for the security and data mistakes coding agents make while writing code: `access-control-design`,
+`llm-feature-security`, `change-risk-review`, `dependency-intake`, `schema-change-safety`, `evidence-for-done`. They act
+at design and write time. The pack does not scan finished code (`/security-review`, claude-security and
+security-guidance do) and does not teach the general development loop (planning, review, simplification, worktrees,
+parallel agents), which Claude Code ships natively. A new skill must pass the same bar: a costly security or data
+mistake, not covered natively, not a duplicate of a listed plugin. Release and incident skills were parked on the local
+branch `parked/ops-skills`. The 2026-12-09 audit and the 2026-12-14 security research that set
+this scope live in `reference/audit/` (git-ignored, local only).
 
 ## Layout
 
@@ -53,7 +55,8 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md  policy, vulnerability channel, release no
 - Version lives in `plugins/handrail/.claude-plugin/plugin.json`, the marketplace entry and `metadata.version` in
   every `SKILL.md`; a test enforces that they match. Any change inside `plugins/handrail/` needs a version bump and a
   `CHANGELOG.md` entry.
-- 2.0.0 (2026-12-10, branch `release/2.0.0`): rewrite from 40 skills to 6, renamed to Handrail. Not yet submitted to the
+- 2.0.0 (2026-12-10, branch `release/2.0.0`): rewrite from 40 skills to 6, renamed to Handrail, refocused on
+  security on 2026-12-14. Not yet submitted to the
   directory; the plugin name is permanent after the first release.
 - Tell Anthropic about material changes after listing (directory policy 3H).
 

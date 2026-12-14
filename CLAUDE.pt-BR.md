@@ -9,12 +9,14 @@ credenciais ou dados da empresa (`tests/test_plugin_structure.py` procura os pad
 
 ## Escopo
 
-Seis skills para mudanças de engenharia em que o erro custa caro ou não tem volta: `schema-change-safety`,
-`dependency-intake`, `release-and-rollout`, `incident-command`, `change-risk-review` e `evidence-for-done`. O pacote não
-ensina o ciclo geral de desenvolvimento (planejar, revisar, simplificar, worktrees, agentes em paralelo), porque o Claude
-Code já faz isso nativamente e o diretório já lista pacotes para isso. Uma skill nova só entra se passar pelo mesmo
-critério: erro caro, nada nativo que cubra e nenhum plugin listado que já faça o mesmo. A auditoria de 2026-12-09 que
-definiu esse escopo está em `reference/audit/`, ignorada pelo git e só local.
+Seis skills para os erros de segurança e de dados que agentes de código cometem enquanto escrevem código:
+`access-control-design`, `llm-feature-security`, `change-risk-review`, `dependency-intake`, `schema-change-safety` e
+`evidence-for-done`. Elas agem na hora do desenho e da escrita. O pacote não faz varredura de código pronto (isso é do
+`/security-review`, do claude-security e do security-guidance) nem ensina o ciclo geral de desenvolvimento (planejar,
+revisar, simplificar, worktrees, agentes em paralelo), que o Claude Code já faz nativamente. Uma skill nova só entra se
+passar pelo mesmo critério: erro de segurança ou de dados que custa caro, nada nativo que cubra e nenhum plugin listado
+que já faça o mesmo. As skills de release e de incidentes ficaram guardadas na branch local `parked/ops-skills`. A auditoria de 2026-12-09 e a
+pesquisa de segurança de 2026-12-14 que definiram esse escopo estão em `reference/audit/`, ignorada pelo git e só local.
 
 ## Estrutura
 
@@ -56,7 +58,8 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md  política, canal de vulnerabilidade, nota
 - A versão fica em `plugins/handrail/.claude-plugin/plugin.json`, na entrada do marketplace e no `metadata.version` de
   cada `SKILL.md`; um teste garante que as três batem. Qualquer mudança em `plugins/handrail/` pede novo número de versão
   e uma entrada no `CHANGELOG.md`.
-- 2.0.0 (2026-12-10, branch `release/2.0.0`): reescrita de 40 para 6 skills e troca do nome para Handrail. Ainda não foi
+- 2.0.0 (2026-12-10, branch `release/2.0.0`): reescrita de 40 para 6 skills, troca do nome para Handrail e
+  foco em segurança desde 2026-12-14. Ainda não foi
   enviada ao diretório; o nome do plugin não muda mais depois do primeiro release.
 - Avisar a Anthropic de mudanças materiais depois da listagem (política 3H do diretório).
 

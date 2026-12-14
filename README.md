@@ -1,13 +1,15 @@
 # Handrail
 
-Skills for the engineering changes that are expensive or irreversible to get wrong: live schema changes, dependency
-intake, releases and rollouts, incident command, design-time risk review, and the evidence that proves work is done.
+Skills for the security and data mistakes coding agents make while writing code: authorization and tenant isolation,
+LLM and agent features, external trust boundaries, dependency intake, live schema changes, and the evidence that proves
+work is done.
 
 Portuguese version: [README.pt-BR.md](README.pt-BR.md).
 
 Handrail 2.0.0 replaces the 40-skill `engineering-playbook` 1.0.0 pack. Most of those skills covered the everyday
 development loop (planning, review, worktrees, parallel agents), which coding agents now ship natively; 2.0.0 keeps
-six dense skills for the moments where a mistake reaches users, data or the supply chain. See
+six dense skills that act while code is written, where a mistake leaks data, breaks a boundary or reaches the supply
+chain. It complements, and does not replace, built-in security review and scanning tools. See
 [CHANGELOG.md](CHANGELOG.md) for where each old skill went.
 
 ## Install
@@ -45,8 +47,8 @@ skills with examples.
 
 ## Contributing
 
-Run `python -m unittest discover -s tests -v` before opening a PR. New skills must cover a change that is costly to get
-wrong, must not duplicate a built-in agent feature, and must not reuse a name from another listed plugin.
+Run `python -m unittest discover -s tests -v` before opening a PR. New skills must cover a security or data mistake that
+is costly to get wrong, must not duplicate a built-in agent feature, and must not reuse a name from another listed plugin.
 
 ## License and credits
 

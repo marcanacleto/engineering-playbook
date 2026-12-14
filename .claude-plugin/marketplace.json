@@ -5,15 +5,15 @@
     "url": "https://github.com/marcanacleto"
   },
   "metadata": {
-    "description": "Handrail: guidance for high-risk engineering changes."
+    "description": "Handrail: security and data guardrails for agent-written code."
   },
   "plugins": [
     {
       "name": "handrail",
       "source": "./plugins/handrail",
-      "description": "Guidance for live schema changes, dependency intake, releases and rollouts, incident command, design-time risk review and evidence of done.",
+      "description": "Security and data guardrails while writing code: authorization, LLM features, trust boundaries, dependencies, schema changes, evidence of done.",
       "version": "2.0.0",
-      "category": "development",
+      "category": "security",
       "homepage": "https://github.com/marcanacleto/engineering-playbook",
       "license": "MIT"
     }

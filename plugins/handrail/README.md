@@ -1,12 +1,13 @@
 # Handrail
 
-Handrail is a small set of skills for the engineering changes that are expensive or irreversible to get wrong. Each
-skill gives your coding agent a short procedure, the guardrails it keeps (it asks before touching production, data or
-credentials), the usual pitfalls, and an output template you can review before anything ships.
+Handrail is a small set of skills for the security and data mistakes that coding agents make while they write code:
+an endpoint that returns another customer's record, an LLM feature that follows instructions hidden in a document, a
+webhook that trusts an unsigned body, a package name the model invented, a migration that locks a live table, or a
+"fixed" claim with no proof. Each skill acts at the moment the code is designed and written, gives the agent a short
+procedure and the checks it applies, and ends with an output you can review.
 
-It deliberately leaves out the everyday development loop. Planning, code review, simplification, worktrees and
-parallel agents are covered by built-in agent features and by other plugins; Handrail covers what happens around
-them when a mistake would reach users, data or the supply chain.
+Handrail does not scan finished code. Built-in review and security-review commands and other security plugins find
+problems after the fact; Handrail helps the agent avoid writing them, and suggests those tools when it is time to check.
 
 ## Install
 
@@ -25,36 +26,38 @@ On Claude Code versions before 2.1.275, use two steps:
 
 | Skill | Use it when |
 |---|---|
-| `schema-change-safety` | changing the schema of a live database: add, drop or rename columns, types, indexes, constraints, backfills |
+| `access-control-design` | writing or changing a handler, query or job that takes a client-supplied id, touches tenant data, or changes roles, invites or ownership |
+| `llm-feature-security` | building a feature that calls an LLM with tools, retrieval, memory or rendered output |
+| `change-risk-review` | writing code at an external boundary: webhook receivers, server-side URL fetches, uploads, retried payments, new secrets or security config, computed delete paths, personal data sent somewhere new |
 | `dependency-intake` | adding, upgrading or removing a package, CI action or image; triaging audit findings or a compromised package |
-| `release-and-rollout` | cutting a release, choosing the version bump, writing the changelog, deprecating an API, staging a rollout |
-| `incident-command` | production is down or degraded, and afterwards for the blameless postmortem |
-| `change-risk-review` | before building something with a trust boundary: webhooks, payments, LLM tool calls, retries, new tenants or roles |
+| `schema-change-safety` | changing the schema of a live database: add, drop or rename columns, types, indexes, constraints, backfills |
 | `evidence-for-done` | before saying a bug is fixed or code is faster, and when re-checking delegated work |
 
 ## Examples
 
-- **Example: renaming a column in production.** Ask "rename `users.fullname` to `display_name`, the app is live". The
-  agent plans expand and contract steps across separate deploys, says which step can be rolled back and how, and asks
-  before running anything against a shared database.
+- **Example: an "orders by id" endpoint.** Ask "add GET /orders/:id for the customer portal". The agent writes down who
+  may read which order, enforces it server-side in one named place with the tenant filter in the query, and adds
+  tests where a second user and a second tenant get a denial.
+- **Example: a support bot with retrieval.** Ask "let the bot answer from our help-center articles and open tickets".
+  The agent keeps retrieved text as untrusted data, limits the bot's tools to narrow actions with the user's own
+  permissions, blocks exfiltration through rendered links and images, and adds a test document with hidden
+  instructions.
+- **Example: a payment webhook.** Ask "add a Stripe webhook that marks orders as paid". The agent verifies the
+  signature over the raw body, dedupes on the event id, re-fetches the order before marking it paid, and names a test
+  that fails without each control.
 - **Example: a Dependabot PR.** Ask "should we merge this Renovate PR that bumps our HTTP client?". The agent checks
   that the package and version are real and healthy, reviews the lockfile diff and install scripts, and states the
   risk before you merge.
-- **Example: shipping a breaking change.** Ask "prepare the 3.0 release, we removed the v1 endpoints". The agent picks
-  the version bump from the public contract, drafts the changelog and deprecation notice, and proposes a staged
-  rollout with rollback thresholds, leaving tag and publish for your approval.
-- **Example: an outage.** Say "checkout is returning 500s since the last deploy". The agent keeps a UTC timeline,
-  lists what changed, proposes the fastest reversible mitigation, and later drafts the postmortem.
-- **Example: a new webhook.** Ask "add a Stripe webhook that marks orders as paid". The agent runs a short threat
-  pass on the boundary, requires idempotency for retries, and names a test that proves each mitigation.
+- **Example: renaming a column in production.** Ask "rename `users.fullname` to `display_name`, the app is live". The
+  agent plans expand and contract steps across separate deploys, says which step can be rolled back and how, and asks
+  before running anything against a shared database.
 - **Example: "it's fixed".** After a bug fix, the agent shows a regression test that fails without the fix and passes
   with it, instead of only saying the bug is gone.
 
 ## How this differs
 
-Handrail does not replace general process packs or built-in review, planning and verification commands; it works
-alongside them. Where an agent offers a native feature for a step (for example a review or verify command), the skill
-suggests it to you in one line instead of re-implementing it.
+Handrail works alongside general process packs and built-in planning, review and verification commands. Where an
+agent offers a native feature for a step, the skill suggests it to you in one line instead of re-implementing it.
 
 ## Privacy and support
 

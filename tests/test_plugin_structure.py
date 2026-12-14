@@ -10,8 +10,8 @@ SKILLS_DIR = PLUGIN_DIR / "skills"
 EXPECTED_SKILLS = {
     "schema-change-safety",
     "dependency-intake",
-    "release-and-rollout",
-    "incident-command",
+    "access-control-design",
+    "llm-feature-security",
     "change-risk-review",
     "evidence-for-done",
 }
